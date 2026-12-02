@@ -1,0 +1,10 @@
+.git
+.agents
+.aws
+.codex
+.env
+.env.*
+node_modules
+docs
+tests
+.sites-runtime

@@ -7,7 +7,7 @@ window.portfolioProfile = {
   linkedin: '',
   // Add your PDF inside frontend-web, then set this to e.g. 'resume.pdf'.
   resume: '',
-  // Keys must match the card data-project values and the script.js projects object.
+  // Keys must match the card data-project values and the projects.js content.
   // Use full public URLs for source/demo links; leave unavailable links empty.
   projects: {
     flow: { source: '', demo: '' },

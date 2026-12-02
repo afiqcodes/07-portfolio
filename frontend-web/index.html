@@ -16,7 +16,7 @@
     />
     <meta
       name="theme-color"
-      content="#101513"
+      content="#202020"
     />
     <meta
       name="description"
@@ -44,18 +44,18 @@
       href="favicon.svg"
       type="image/svg+xml"
     />
-    <!-- Base styles load before the origami theme overrides. -->
+    <!-- A single terminal theme styles every section. -->
     <link
       rel="stylesheet"
       href="style.css"
     />
-    <link
-      rel="stylesheet"
-      href="origami.css"
-    />
-    <!-- Keep profile.js first: script.js reads its optional public configuration. -->
+    <!-- Load public configuration and project content before the interactions. -->
     <script
       src="profile.js"
+      defer
+    ></script>
+    <script
+      src="projects.js"
       defer
     ></script>
     <script
@@ -84,15 +84,15 @@
           class="logo"
           href="#home"
           aria-label="Afiq, home"
-          >afiq<span>.</span></a
+          ><span class="prompt-user">afiq@omarchy</span><span class="logo-path">:~</span></a
         >
         <nav
           class="nav"
           id="navigation"
           aria-label="Main navigation"
         >
-          <a href="#projects">Projects</a><a href="#about">About</a><a href="#toolkit">Toolkit</a
-          ><a href="#contact">Contact</a>
+          <a href="#projects">./projects</a><a href="#about">./about</a
+          ><a href="#toolkit">./toolkit</a><a href="#contact">./contact</a>
         </nav>
         <div class="header-controls">
           <button
@@ -142,534 +142,99 @@
       </div>
     </header>
     <main id="main">
-      <!-- Hero: decorative skyline behind the introduction and interactive paper city. -->
-      <div class="hero-stage">
-        <svg
-          class="city-backdrop"
-          viewBox="0 0 1440 680"
-          preserveAspectRatio="xMidYMax slice"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            class="skyline-far"
-            d="M0 580 60 550 60 470 100 430 140 470 140 550 190 525 190 405 230 370 270 405 270 555 320 580 320 500 365 460 410 500 410 585 470 555 470 470 510 440 550 470 550 575 605 600 605 510 650 475 695 510 695 570 740 550 740 375 780 320 820 375 820 530 865 550 865 435 910 400 955 435 955 530 1000 510 1000 300 1045 235 1090 300 1090 490 1130 510 1130 370 1175 330 1220 370 1220 500 1260 480 1260 410 1310 370 1360 410 1360 520 1440 550V680H0Z"
-          />
-          <path
-            class="skyline-fold"
-            d="m0 680 270-125 250 125 260-150 220 150 220-180 220 180Zm780-360v210l-40 20V375Zm265-85v255l45 0V300Z"
-          />
-          <path
-            class="skyline-crease"
-            d="m0 680 270-125 250 125 260-150 220 150 220-180 220 180M1045 235v255M780 320v210M230 370v185"
-          />
-        </svg>
-        <section
-          class="hero container"
-          id="home"
-          aria-labelledby="hero-title"
-        >
-          <div class="hero-copy">
-            <p class="eyebrow"><span class="small-line"></span> NETCENTRIC COMPUTING STUDENT</p>
-            <h1 id="hero-title">
-              A little code.<br />
-              A lot of <span class="accent-word">curiosity<span class="period">.</span></span>
-            </h1>
-            <p class="hero-description">
-              Hey, I’m Afiq. I build for the web and explore the networks and systems that make it
-              all work.
-            </p>
-            <div class="hero-actions">
-              <a
-                class="button button-primary"
-                href="#projects"
-                >Explore my projects
-                <span
-                  class="button-icon"
-                  aria-hidden="true"
-                  >+</span
-                ></a
-              ><a
-                class="text-link"
-                href="#about"
-                >A little about me</a
-              >
-            </div>
-            <div class="hero-footnote">
-              <span
-                class="bracket"
-                aria-hidden="true"
-                >[</span
-              >
-              Always learning. Usually experimenting.
-              <span
-                class="bracket"
-                aria-hidden="true"
-                >]</span
-              >
-            </div>
-          </div>
-          <div class="system-panel">
-            <div class="panel-bar">
-              <svg
-                class="fold-mark"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="m3 17 9-14 9 14-9 4Z" />
-                <path d="M12 3v18L3 17Z" /></svg
-              ><span>a world, built in layers</span
-              ><span class="panel-label">EXPLORE THE CITY</span>
-            </div>
-            <svg
-              class="paper-city"
-              viewBox="0 0 640 460"
-              fill="none"
-              aria-hidden="true"
+      <!-- Welcome hero. ASCII artwork keeps its exact whitespace. -->
+      <section
+        class="hero container"
+        id="home"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-copy">
+          <p class="hero-eyebrow">IT student & curious builder</p>
+          <h1 id="hero-title">Welcome to <span>my portfolio</span></h1>
+          <p class="hero-description">
+            Hey, I’m Afiq. I build for the web and explore the networks and systems that make it all
+            work.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button button-primary"
+              href="#projects"
+              >View projects</a
             >
-              <!-- Reusable SVG shapes; use elements place copies around the city. -->
-              <defs>
-                <g id="paper-tree">
-                  <path
-                    class="tree-trunk"
-                    d="M0 0v25"
-                  />
-                  <path
-                    class="paper-mid"
-                    d="M0-54-20 2 0 12Z"
-                  />
-                  <path
-                    class="paper-green"
-                    d="M0-54 20 2 0 12Z"
-                  />
-                  <path
-                    class="paper-light"
-                    d="M0-54-6-5-20 2Z"
-                  />
-                  <path
-                    class="paper-crease"
-                    d="M0-54V12"
-                  />
-                </g>
-                <g id="paper-house">
-                  <path
-                    class="city-shadow"
-                    d="m-30 39 56-28 66 35-56 29Z"
-                  />
-                  <path
-                    class="paper-light"
-                    d="M-31-13 0-29 0 39-31 23Z"
-                  />
-                  <path
-                    class="paper-mid"
-                    d="M0-29 41-7v67L0 39Z"
-                  />
-                  <path
-                    class="paper-white"
-                    d="m-31-13 11-43 31 16L0-29Z"
-                  />
-                  <path
-                    class="paper-green"
-                    d="m-20-56 42 21L53 8 11-13Z"
-                  />
-                  <path
-                    class="paper-dark"
-                    d="M0-29 11-13 53 8 41-7 22-35 11-40Z"
-                  />
-                  <path
-                    class="paper-crease"
-                    d="m-20-56 31 43L53 8M0-29v68"
-                  />
-                  <path
-                    class="city-window"
-                    d="m-24 0 10-5v15l-10 5Zm32 6 10 5v14l-10-5Zm19 10 8 4v14l-8-4Z"
-                  />
-                  <path
-                    class="paper-dark"
-                    d="m-9 12 9-5v32l-9-5Z"
-                  />
-                </g>
-              </defs>
-              <!-- The city sits on a sheet folded into an isometric landscape. -->
-              <path
-                class="city-shadow ground-shadow"
-                d="m34 322 305-142 278 153-275 127Z"
-              />
-              <path
-                class="paper-ground"
-                d="m22 293 293-145 303 151-287 145Z"
-              />
-              <path
-                class="paper-mid"
-                d="m22 293 309 151v12L22 305Z"
-              />
-              <path
-                class="paper-dark"
-                d="m331 444 287-145v12L331 456Z"
-              />
-              <path
-                class="paper-ground-light"
-                d="m22 293 293-145 16 296Z"
-              />
-              <path
-                class="paper-ground-facet"
-                d="m315 148 303 151-287 145Z"
-              />
-              <path
-                class="paper-road"
-                d="m81 300 240-119 28 14-241 119Zm139 91 273-137 23 12-273 137Z"
-              />
-              <path
-                class="paper-road"
-                d="m145 233 23-12 313 155-24 12Z"
-              />
-              <path
-                class="ground-crease"
-                d="m22 293 309 151 287-145M315 148l16 296M81 300l240-119M145 233l312 155"
-              />
-              <!-- Far buildings: folded roof planes rather than flat silhouettes. -->
-              <g opacity=".72">
-                <path
-                  class="paper-mid"
-                  d="m181 209 31-16v-80l-31 16Z"
-                />
-                <path
-                  class="paper-dark"
-                  d="m212 113 33 16v80l-33-16Z"
-                />
-                <path
-                  class="paper-light"
-                  d="m181 129 31-39 33 39-33-16Z"
-                />
-                <path
-                  class="paper-crease"
-                  d="m212 90 0 103"
-                />
-                <path
-                  class="city-window"
-                  d="m189 144 6-3v31l-6 3Zm13-7 5-2v31l-5 3Z"
-                />
-                <path
-                  class="paper-mid"
-                  d="m463 205 28-14v-64l-28 14Z"
-                />
-                <path
-                  class="paper-dark"
-                  d="m491 127 31 16v64l-31-16Z"
-                />
-                <path
-                  class="paper-light"
-                  d="m463 141 28-28 31 30-31-16Z"
-                />
-              </g>
-              <use
-                href="#paper-tree"
-                x="152"
-                y="205"
-                transform="translate(45 50) scale(.8)"
-              />
-              <use
-                href="#paper-tree"
-                x="541"
-                y="264"
-                transform="translate(135 57) scale(.75)"
-              />
-              <!-- Nginx: the tall pleated-paper tower. -->
-              <g
-                class="city-building"
-                data-city-layer="server"
-              >
-                <path
-                  class="city-shadow"
-                  d="m307 263 90-41 113 56-89 41Z"
-                />
-                <path
-                  class="paper-light"
-                  d="m302 98 52-26v192l-52 26Z"
-                />
-                <path
-                  class="paper-mid"
-                  d="m354 72 59 30v191l-59-29Z"
-                />
-                <path
-                  class="paper-white"
-                  d="m302 98 52-79 0 53Z"
-                />
-                <path
-                  class="paper-green"
-                  d="m354 19 59 83-59-30Z"
-                />
-                <path
-                  class="paper-white"
-                  d="m302 98 15-7v191l-15 8Z"
-                  opacity=".42"
-                />
-                <path
-                  class="paper-dark"
-                  d="m393 92 20 10v191l-20-10Z"
-                  opacity=".55"
-                />
-                <path
-                  class="paper-crease"
-                  d="M354 19v245m-52-166 52-26 59 30M330 85v191m53-189v191"
-                />
-                <path
-                  class="city-window"
-                  d="m312 118 11-5v12l-11 5Zm0 27 11-5v12l-11 5Zm0 27 11-5v12l-11 5Zm0 27 11-5v12l-11 5Zm0 27 11-5v12l-11 5Zm24-120 10-5v12l-10 5Zm0 27 10-5v12l-10 5Zm0 27 10-5v12l-10 5Zm0 27 10-5v12l-10 5Zm0 27 10-5v12l-10 5Z"
-                />
-                <path
-                  class="city-window shade-window"
-                  d="m365 105 11 6v12l-11-6Zm0 27 11 6v12l-11-6Zm0 27 11 6v12l-11-6Zm0 27 11 6v12l-11-6Zm0 27 11 6v12l-11-6Zm24-96 10 5v12l-10-5Zm0 27 10 5v12l-10-5Zm0 27 10 5v12l-10-5Zm0 27 10 5v12l-10-5Z"
-                />
-              </g>
-              <!-- The web: a pair of little folded houses. -->
-              <g
-                class="city-building"
-                data-city-layer="web"
-              >
-                <use
-                  href="#paper-house"
-                  x="263"
-                  y="246"
-                />
-                <use
-                  href="#paper-house"
-                  x="173"
-                  y="283"
-                />
-              </g>
-              <!-- Docker: interlocking paper blocks. -->
-              <g
-                class="city-building"
-                data-city-layer="container"
-              >
-                <path
-                  class="city-shadow"
-                  d="m390 330 90-47 102 50-88 46Z"
-                />
-                <path
-                  class="paper-light"
-                  d="m407 252 61-30v93l-61 31Z"
-                />
-                <path
-                  class="paper-mid"
-                  d="m468 222 59 30v94l-59-31Z"
-                />
-                <path
-                  class="paper-white"
-                  d="m407 252 61-58 59 58-59-30Z"
-                />
-                <path
-                  class="paper-green"
-                  d="m468 194 0 28 59 30Z"
-                />
-                <path
-                  class="paper-crease"
-                  d="M468 194v121m-61-63 61-30 59 30m-120 31 61-30 59 30m-120 31 61-30 59 30"
-                />
-                <path
-                  class="city-window"
-                  d="m419 265 13-7v12l-13 7Zm22-11 13-7v12l-13 7Zm-22 41 13-7v12l-13 7Zm22-11 13-7v12l-13 7Z"
-                />
-                <path
-                  class="city-window shade-window"
-                  d="m478 246 12 6v12l-12-6Zm21 11 12 6v12l-12-6Zm-21 19 12 6v12l-12-6Zm21 11 12 6v12l-12-6Z"
-                />
-              </g>
-              <!-- Browser: an open, folded sheet in the foreground. -->
-              <g
-                class="city-building is-active"
-                data-city-layer="browser"
-              >
-                <path
-                  class="city-shadow"
-                  d="m235 359 89-44 110 53-89 43Z"
-                />
-                <path
-                  class="paper-light"
-                  d="m258 298 63-31v98l-63 31Z"
-                />
-                <path
-                  class="paper-mid"
-                  d="m321 267 53 27v98l-53-27Z"
-                />
-                <path
-                  class="paper-white"
-                  d="m258 298-14-23 64-32 13 24Z"
-                />
-                <path
-                  class="paper-green"
-                  d="m321 267-13-24 52 27 14 24Z"
-                />
-                <path
-                  class="paper-crease"
-                  d="m244 275 64-32 13 24v98m-63-67 63-31 53 27"
-                />
-                <path
-                  class="paper-dark"
-                  d="m269 310 40-20v40l-40 20Z"
-                />
-                <path
-                  class="city-code"
-                  d="m284 312-7 10 7 2m11-17 7 3-7 10"
-                />
-                <path
-                  class="city-window shade-window"
-                  d="m333 301 29 15v6l-29-15Zm0 16 29 15v6l-29-15Zm0 16 17 9v6l-17-9Z"
-                />
-              </g>
-              <use
-                href="#paper-tree"
-                x="104"
-                y="291"
-              />
-              <use
-                href="#paper-tree"
-                x="205"
-                y="352"
-                transform="translate(41 70) scale(.8)"
-              />
-              <use
-                href="#paper-tree"
-                x="550"
-                y="321"
-              />
-              <use
-                href="#paper-tree"
-                x="389"
-                y="400"
-                transform="translate(78 80) scale(.8)"
-              />
-              <!-- A paper plane with a visible central fold. -->
-              <g class="paper-plane">
-                <path
-                  class="plane-trail"
-                  d="M418 117c73-17 19-86 70-91"
-                />
-                <path
-                  class="paper-light"
-                  d="m468 53 96-37-48 59-8-25Z"
-                />
-                <path
-                  class="paper-green"
-                  d="m508 50 56-34-48 59Z"
-                />
-                <path
-                  class="paper-white"
-                  d="m468 53 40-3 56-34Z"
-                />
-                <path
-                  class="paper-crease"
-                  d="m508 50 56-34"
-                />
-              </g>
-            </svg>
-
-            <!-- data-node values select the matching data-city-layer building group. -->
-            <div
-              class="network-map"
-              role="group"
-              aria-label="Explore the layers of this website"
+            <a
+              class="text-link"
+              href="#about"
+              >A little about me</a
             >
-              <button
-                class="network-node browser-node selected"
-                type="button"
-                data-node="browser"
-                aria-pressed="true"
-              >
-                <span
-                  class="node-symbol"
-                  aria-hidden="true"
-                  >&lt;/&gt;</span
-                ><span>Browser</span><small>WHERE YOU ARE</small>
-              </button>
-              <button
-                class="network-node web-node"
-                type="button"
-                data-node="web"
-                aria-pressed="false"
-              >
-                <span
-                  class="node-symbol"
-                  aria-hidden="true"
-                  >{ }</span
-                ><span>The web</span><small>HTML · CSS · JS</small>
-              </button>
-              <button
-                class="network-node server-node"
-                type="button"
-                data-node="server"
-                aria-pressed="false"
-              >
-                <span
-                  class="node-symbol"
-                  aria-hidden="true"
-                  >▤</span
-                ><span>Web server</span><small>NGINX</small>
-              </button>
-              <button
-                class="network-node docker-node"
-                type="button"
-                data-node="container"
-                aria-pressed="false"
-              >
-                <span
-                  class="node-symbol"
-                  aria-hidden="true"
-                  >▦</span
-                ><span>Container</span><small>DOCKER</small>
-              </button>
-            </div>
-            <div class="network-description">
-              <span
-                class="terminal-prompt"
-                aria-hidden="true"
-                >~</span
-              >
-              <p
-                id="node-description"
-                aria-live="polite"
-              >
-                It starts here. Your browser brings the code to life.
-              </p>
-            </div>
-            <p class="panel-hint">Choose a layer. Unfold the bigger picture.</p>
           </div>
-        </section>
-      </div>
-      <!-- A short overview of the portfolio topics. -->
+        </div>
+        <figure
+          class="hero-art"
+          aria-labelledby="omarchy-caption"
+        >
+          <!-- prettier-ignore -->
+          <pre
+            class="omarchy-icon"
+            aria-hidden="true"
+          >██████████████████████████████████████████████████████
+██████████████████████████████████████████████████████
+████                     ████                     ████
+████                     ████                     ████
+████    █████████████████████         ████████    ████
+████    █████████████████████         ████████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████████████                              ████    ████
+████████████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ████                              ████    ████
+████    ██████████████████████████████████████    ████
+████    ██████████████████████████████████████    ████
+████                     ████                     ████
+████                     ████                     ████
+█████████████████████████████     ████████████████████
+█████████████████████████████     ████████████████████</pre>
+          <!-- prettier-ignore -->
+          <pre
+            class="omarchy-wordmark"
+            aria-hidden="true"
+          >                 ▄▄▄
+ ▄█████▄    ▄███████████▄    ▄███████   ▄███████   ▄███████   ▄█   █▄    ▄█   █▄
+███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
+███   ███  ███   ███   ███  ███   ███  ███   ███  ███   █▀   ███   ███  ███   ███
+███   ███  ███   ███   ███ ▄███▄▄▄███ ▄███▄▄▄██▀  ███       ▄███▄▄▄███▄ ███▄▄▄███
+███   ███  ███   ███   ███ ▀███▀▀▀███ ▀███▀▀▀▀    ███      ▀▀███▀▀▀███  ▀▀▀▀▀▀███
+███   ███  ███   ███   ███  ███   ███ ██████████  ███   █▄   ███   ███  ▄██   ███
+███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
+ ▀█████▀    ▀█   ███   █▀   ███   █▀   ███   ███  ███████▀   ███   █▀    ▀█████▀
+                                       ███   █▀</pre>
+          <figcaption id="omarchy-caption">Omarchy · my current daily driver</figcaption>
+        </figure>
+      </section>
       <div class="interest-strip">
         <div class="container">
-          <p>Curious about the whole stack.</p>
+          <p>
+            <span
+              class="prompt-dollar"
+              aria-hidden="true"
+              >$</span
+            >
+            cat interests.txt
+          </p>
           <div class="interest-items">
-            <span>Web development</span
-            ><span
-              class="strip-star"
-              aria-hidden="true"
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" /></svg></span
-            ><span>Networking</span
-            ><span
-              class="strip-star"
-              aria-hidden="true"
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-              >
-                <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" /></svg></span
-            ><span>Linux & infrastructure</span>
+            <span>web development</span><span>networking</span><span>linux & infrastructure</span>
           </div>
         </div>
       </div>
-      <!-- Projects: category filters, a horizontal gallery, and shared dialog controls. -->
+      <!-- Projects: original artwork, category filters, and shared dialog controls. -->
       <section
         class="section container"
         id="projects"
@@ -677,8 +242,15 @@
       >
         <div class="section-heading">
           <div>
-            <p class="eyebrow">PUTTING THEORY INTO PRACTICE</p>
-            <h2 id="projects-title">Things I’m building<span class="accent">.</span></h2>
+            <p class="shell-command">
+              <span
+                class="prompt-dollar"
+                aria-hidden="true"
+                >$</span
+              >
+              ls ./projects
+            </p>
+            <h2 id="projects-title">Things I’m building<span class="accent">_</span></h2>
           </div>
           <p class="section-intro">
             Small projects. Practical questions.<br />
@@ -696,7 +268,7 @@
             data-filter="all"
             aria-pressed="true"
           >
-            All projects <span data-project-count>7</span></button
+            All <span data-project-count>7</span></button
           ><button
             class="filter"
             type="button"
@@ -720,9 +292,9 @@
         >
           Showing all 7 projects.
         </p>
-        <!-- Keep the edge arrow outside the scrolling element so it stays in place. -->
-        <div class="project-gallery-shell">
-          <!-- To add a card, copy an article and add its data-project key in script.js.
+        <!-- The gallery and its scrolling controls share one project list. -->
+        <div class="gallery-shell">
+          <!-- To add a card, copy an article and add its data-project key in projects.js.
            data-category must match an existing filter: web or systems. -->
           <div
             class="projects-grid"
@@ -742,8 +314,7 @@
                 role="img"
                 aria-label="Paper illustration of flow task lists and a monthly budget"
               >
-                <span class="art-label">ORGANIZE THE EVERYDAY</span
-                ><img
+                <img
                   src="assets/flow_card.png"
                   alt=""
                   loading="lazy"
@@ -752,6 +323,12 @@
                 />
               </div>
               <div class="project-content">
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="in-development">In Development</li>
+                </ul>
                 <p class="project-type">FULL-STACK / PERSONAL WORKSPACE</p>
                 <h3>flow</h3>
                 <p>
@@ -763,7 +340,8 @@
                   aria-label="Technologies"
                 >
                   <li>Flask</li>
-                  <li>PostgreSQL</li>
+                  <li>Jinja Template</li>
+                  <li>HTML/CSS/JavaScript</li>
                   <li>Docker Compose</li>
                 </ul>
                 <button
@@ -771,7 +349,7 @@
                   type="button"
                   data-project="flow"
                 >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -785,8 +363,7 @@
                 role="img"
                 aria-label="Paper illustration of an API catalog and a sandbox response"
               >
-                <span class="art-label">EXPLORE. REQUEST. CONNECT.</span
-                ><img
+                <img
                   src="assets/api_card.png"
                   alt=""
                   loading="lazy"
@@ -795,6 +372,12 @@
                 />
               </div>
               <div class="project-content">
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="completed">Completed</li>
+                </ul>
                 <p class="project-type">WEB APPLICATION / API SANDBOX</p>
                 <h3>TM API Marketplace</h3>
                 <p>
@@ -805,8 +388,9 @@
                   class="tags"
                   aria-label="Technologies"
                 >
-                  <li>Express</li>
-                  <li>PostgreSQL</li>
+                  <li>HTML/CSS/JavaScript</li>
+                  <li>Node.js</li>
+                  <li>REST API</li>
                   <li>Vite</li>
                 </ul>
                 <button
@@ -814,7 +398,7 @@
                   type="button"
                   data-project="marketplace"
                 >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -828,8 +412,7 @@
                 role="img"
                 aria-label="Paper illustration of connected graph nodes and a properties panel"
               >
-                <span class="art-label">MAKE RELATIONSHIPS VISIBLE</span
-                ><img
+                <img
                   src="assets/hugegraph_card.png"
                   alt=""
                   loading="lazy"
@@ -838,6 +421,12 @@
                 />
               </div>
               <div class="project-content">
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="in-development">In Development</li>
+                </ul>
                 <p class="project-type">DATA EXPLORATION / GRAPH DATABASES</p>
                 <h3>HugeGraph Portal</h3>
                 <p>
@@ -849,15 +438,17 @@
                   aria-label="Technologies"
                 >
                   <li>React</li>
-                  <li>Cytoscape.js</li>
-                  <li>Apache HugeGraph</li>
+                  <li>REST APIs</li>
+                  <li>Docker</li>
+                  <li>Gremlin Query</li>
+                  <li>Cypher Query</li>
                 </ul>
                 <button
                   class="project-open"
                   type="button"
                   data-project="hugegraph"
                 >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -871,8 +462,7 @@
                 role="img"
                 aria-label="Paper illustration of the Gibble origami dinosaur and SQL tables becoming a graph"
               >
-                <span class="art-label">FOLD DATA INTO CONNECTIONS</span
-                ><img
+                <img
                   src="assets/gibble_card.png"
                   alt=""
                   loading="lazy"
@@ -881,6 +471,12 @@
                 />
               </div>
               <div class="project-content">
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="in-development">In Development</li>
+                </ul>
                 <p class="project-type">SQL WORKSPACE / DATA VISUALIZATION</p>
                 <h3>Gibble</h3>
                 <p>
@@ -892,15 +488,17 @@
                   aria-label="Technologies"
                 >
                   <li>React</li>
+                  <li>Docker Compose</li>
                   <li>PostgreSQL</li>
                   <li>Cytoscape.js</li>
+                  <li>TanStack Table</li>
                 </ul>
                 <button
                   class="project-open"
                   type="button"
                   data-project="gibble"
                 >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -914,7 +512,6 @@
                 role="img"
                 aria-label="Illustration of a website running inside a Docker container"
               >
-                <span class="art-label">FROM CODE TO CONTAINER</span>
                 <div class="mini-browser">
                   <div class="mini-title"><span>localhost:8080</span><span>•••</span></div>
                   <div class="mini-content">
@@ -931,11 +528,17 @@
                 <span class="docker-stamp">▦ &nbsp; Docker + Nginx</span>
               </div>
               <div class="project-content">
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="completed">Completed</li>
+                </ul>
                 <p class="project-type">WEB DEVELOPMENT / CONTAINERS</p>
-                <h3>Docker Web Server</h3>
+                <h3>[Docker] Ubuntu Imagery</h3>
                 <p>
-                  A personal corner of the internet, packaged in Docker and served with Nginx.
-                  You’re looking at it.
+                  Building and running an Ubuntu-based Docker image to explore Linux environments,
+                  package management, and container configuration.
                 </p>
                 <ul
                   class="tags"
@@ -950,214 +553,62 @@
                   type="button"
                   data-project="web"
                 >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
-            <!-- Learning exploration: Network Simulation. -->
+            <!-- Final-year project: Hybrid AOMDV-PWRR Protocol. -->
             <article
               class="project-card"
               data-category="systems"
             >
-              <div
-                class="project-art art-network"
-                role="img"
-                aria-label="Illustrative network topology connecting five nodes"
-              >
-                <span class="art-label">FOLLOW THE CONNECTIONS</span
-                ><svg
-                  viewBox="0 0 360 240"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="m65 165 95-95 140 40-70 90-165-35m95-95 70 130m-70-130-10 90 150-50"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                  <g
-                    class="topology-nodes"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <circle
-                      cx="65"
-                      cy="165"
-                      r="16"
-                    />
-                    <circle
-                      cx="160"
-                      cy="70"
-                      r="22"
-                    />
-                    <circle
-                      cx="300"
-                      cy="110"
-                      r="16"
-                    />
-                    <circle
-                      cx="230"
-                      cy="200"
-                      r="16"
-                    />
-                    <circle
-                      cx="150"
-                      cy="160"
-                      r="12"
-                    />
-                  </g>
-                  <g fill="currentColor">
-                    <circle
-                      cx="65"
-                      cy="165"
-                      r="3"
-                    />
-                    <circle
-                      cx="160"
-                      cy="70"
-                      r="5"
-                    />
-                    <circle
-                      cx="300"
-                      cy="110"
-                      r="3"
-                    />
-                    <circle
-                      cx="230"
-                      cy="200"
-                      r="3"
-                    />
-                    <circle
-                      cx="150"
-                      cy="160"
-                      r="3"
-                    />
-                  </g></svg
-                ><span class="diagram-note">A study in how things connect.</span>
+              <div class="project-art art-network">
+                <img
+                  src="assets/fyp.png"
+                  alt="Presentation title slide for the Hybrid AOMDV-PWRR Protocol for QoS and load balancing in wireless mesh networks"
+                  loading="lazy"
+                  decoding="async"
+                  width="1920"
+                  height="1200"
+                />
               </div>
               <div class="project-content">
-                <p class="project-type">NETWORKING / EXPLORATION</p>
-                <h3>Network Simulation</h3>
+                <ul
+                  class="tags-status"
+                  aria-label="Project status"
+                >
+                  <li data-status="completed">Completed</li>
+                </ul>
+                <p class="project-type">NETWORKING / FINAL-YEAR PROJECT</p>
+                <h3>Hybrid AOMDV-PWRR Protocol</h3>
                 <p>
-                  Exploring routing protocols and network performance through experiments with ns-3.
+                  Combining AOMDV routing with PWRR scheduling to explore quality of service and
+                  load balancing in wireless mesh networks.
                 </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
                 >
                   <li>ns-3</li>
-                  <li>Routing</li>
-                  <li>Networking</li>
+                  <li>Routing Protocols</li>
+                  <li>Scheduling</li>
+                  <li>Load Balancing</li>
                 </ul>
                 <button
                   class="project-open"
                   type="button"
                   data-project="network"
                 >
-                  Explore project <span aria-hidden="true">+</span>
-                </button>
-              </div>
-            </article>
-            <!-- Learning exploration: Home Server Lab. -->
-            <article
-              class="project-card"
-              data-category="systems"
-            >
-              <div
-                class="project-art art-lab"
-                role="img"
-                aria-label="Illustration of a Linux terminal and a home server"
-              >
-                <span class="art-label">A PLACE TO EXPERIMENT</span>
-                <div class="lab-terminal">
-                  <div><span class="terminal-prompt">~</span> afiq@homelab</div>
-                  <p><span>$</span> learn. build. repeat.</p>
-                  <p class="terminal-comment">// one experiment at a time</p>
-                  <div
-                    class="terminal-cursor"
-                    aria-hidden="true"
-                  ></div>
-                </div>
-                <div
-                  class="server-rack"
-                  aria-hidden="true"
-                >
-                  <div><i></i><span></span></div>
-                  <div><i></i><span></span></div>
-                  <div><i></i><span></span></div>
-                </div>
-              </div>
-              <div class="project-content">
-                <p class="project-type">LINUX / INFRASTRUCTURE</p>
-                <h3>Home Server Lab</h3>
-                <p>
-                  A hands-on space for learning self-hosting, storage, containers, and the systems
-                  underneath.
-                </p>
-                <ul
-                  class="tags"
-                  aria-label="Technologies"
-                >
-                  <li>Linux</li>
-                  <li>Self-hosting</li>
-                  <li>Homelab</li>
-                </ul>
-                <button
-                  class="project-open"
-                  type="button"
-                  data-project="lab"
-                >
-                  Explore project <span aria-hidden="true">+</span>
+                  Read project notes <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
           </div>
-          <button
-            class="project-gallery-previous"
-            type="button"
-            data-project-scroll="-1"
-            aria-label="Scroll to the previous project"
-            aria-controls="project-gallery"
-            disabled
-            hidden
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M19 12H5m6-6-6 6 6 6" />
-            </svg>
-          </button>
-          <button
-            class="project-gallery-next"
-            type="button"
-            data-project-scroll="1"
-            aria-label="Scroll to the next project"
-            aria-controls="project-gallery"
-            hidden
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </button>
         </div>
-        <div class="project-gallery-footer">
+        <div class="gallery-footer">
           <p
             id="project-gallery-hint"
-            class="project-gallery-hint"
+            class="gallery-hint"
           >
             Scroll sideways or swipe to explore the projects.<span class="sr-only">
               When the gallery is focused, use the Left and Right arrow keys to browse, or Home and
@@ -1165,34 +616,30 @@
             >
           </p>
           <div
-            class="project-navigation"
+            class="gallery-navigation"
             role="group"
             aria-label="Browse project cards"
             hidden
           >
             <button
-              class="project-scroll-button"
+              class="gallery-scroll-button"
               type="button"
-              data-project-scroll="-1"
+              data-gallery-scroll="-1"
               aria-controls="project-gallery"
               disabled
             >
               Previous
             </button>
             <button
-              class="project-scroll-button"
+              class="gallery-scroll-button"
               type="button"
-              data-project-scroll="1"
+              data-gallery-scroll="1"
               aria-controls="project-gallery"
             >
               Next
             </button>
           </div>
         </div>
-        <p class="project-note">
-          <span aria-hidden="true">↳</span> Personal applications, this portfolio, and ongoing
-          learning explorations. Illustrations are conceptual, not project screenshots.
-        </p>
       </section>
       <!-- About: personal introduction and optional resume link. -->
       <section
@@ -1202,34 +649,35 @@
       >
         <div class="container about-layout">
           <div class="about-visual">
-            <div
-              class="code-corner"
-              aria-hidden="true"
-            >
-              &lt;about&gt;
+            <div class="portrait-file">
+              <span>~/about/afiq.jpeg</span><span aria-hidden="true">image</span>
             </div>
-            <div
-              class="monogram"
-              aria-hidden="true"
-            >
-              a<span>.</span>
-            </div>
+            <img
+              class="about-portrait"
+              src="assets/myself-02.jpeg"
+              alt="Afiq in a cable car with forested hills behind him"
+              width="984"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+            />
             <div class="about-caption">
-              <span>THE PERSON BEHIND THE PROJECTS</span><strong>Afiq</strong>
+              <span>THE PERSON BEHIND THE PROMPT</span><strong>Afiq</strong>
               <p>Student. Builder. Curious by default.</p>
-            </div>
-            <div
-              class="code-corner closing"
-              aria-hidden="true"
-            >
-              &lt;/about&gt;
             </div>
           </div>
           <div class="about-copy">
-            <p class="eyebrow">A LITTLE ABOUT ME</p>
+            <p class="shell-command">
+              <span
+                class="prompt-dollar"
+                aria-hidden="true"
+                >$</span
+              >
+              cat about.md
+            </p>
             <h2 id="about-title">
               Learning by doing.<br />
-              And doing it again<span class="accent">.</span>
+              And doing it again<span class="accent">_</span>
             </h2>
             <p>
               I’m Afiq, an IT student in netcentric computing. I’m interested in the space where
@@ -1246,7 +694,7 @@
             <div class="currently">
               <span class="eyebrow">ON MY RADAR</span>
               <p>
-                Docker & deployment <span aria-hidden="true">/</span> Linux servers
+                Omarchy & Linux <span aria-hidden="true">/</span> Docker & deployment
                 <span aria-hidden="true">/</span> Networking
               </p>
             </div>
@@ -1268,60 +716,121 @@
       >
         <div class="section-heading">
           <div>
-            <p class="eyebrow">TOOLS FOR THE JOURNEY</p>
-            <h2 id="toolkit-title">My growing toolkit<span class="accent">.</span></h2>
+            <p class="shell-command">
+              <span
+                class="prompt-dollar"
+                aria-hidden="true"
+                >$</span
+              >
+              cat toolkit.conf
+            </p>
+            <h2 id="toolkit-title">My growing toolkit<span class="accent">_</span></h2>
           </div>
           <p class="section-intro">
             Technologies I use and explore.<br />
             Always room for something new.
           </p>
         </div>
-        <div class="toolkit-grid">
-          <article class="tool-group">
-            <span
-              class="tool-symbol"
-              aria-hidden="true"
-              >&lt;/&gt;</span
+        <div class="gallery-shell">
+          <div
+            class="toolkit-grid"
+            id="toolkit-gallery"
+            role="region"
+            aria-label="Toolkit cards"
+            aria-describedby="toolkit-gallery-hint"
+            tabindex="0"
+          >
+            <article class="tool-group">
+              <h3>[programming languages]</h3>
+              <p>Turning ideas into interfaces.</p>
+              <ul>
+                <li>HTML5 <span>Structure</span></li>
+                <li>CSS3 <span>Layout & styling</span></li>
+                <li>JavaScript <span>Interaction</span></li>
+                <li>SQL Query <span>DB query</span></li>
+                <li>Gremlin Query <span>DB query</span></li>
+                <li>Cypher Query <span>DB query</span></li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>[languages]</h3>
+              <p>Connecting through communication.</p>
+              <ul>
+                <li>Malay <span>Fluent</span></li>
+                <li>English <span>Fluent</span></li>
+                <li>Japanese <span>Rookie</span></li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>[systems]</h3>
+              <p>Exploring what runs underneath.</p>
+              <ul>
+                <li>Docker <span>Containers</span></li>
+                <li>Nginx <span>Web serving</span></li>
+                <li>Git <span>Version control</span></li>
+                <li>ns-3 <span>Network simulation</span></li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>[operating systems]</h3>
+              <p>The environments behind my projects.</p>
+              <ul>
+                <li>Windows 11 <span>Windows OS</span></li>
+                <li>Omarchy <span>Arch-based</span></li>
+                <li>Ubuntu <span>Debian-based</span></li>
+                <li>Kali Linux <span>Debian-based</span></li>
+                <li>PuppyOS <span>Linux OS</span></li>
+              </ul>
+            </article>
+            <article class="tool-group">
+              <h3>[frameworks]</h3>
+              <p>Building on a practical foundation.</p>
+              <ul>
+                <li>Flask <span>Python web apps</span></li>
+                <li>Express <span>Server routes & APIs</span></li>
+                <li>React <span>User interfaces</span></li>
+                <li>Jinja <span>Templates</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <div class="gallery-footer">
+          <p
+            id="toolkit-gallery-hint"
+            class="gallery-hint"
+          >
+            Scroll sideways or swipe to explore the toolkit.<span class="sr-only">
+              When the gallery is focused, use the Left and Right arrow keys to browse, or Home and
+              End to jump to the first and last cards.</span
             >
-            <h3>On the web</h3>
-            <p>Turning ideas into interfaces.</p>
-            <ul>
-              <li>HTML5 <span>Structure</span></li>
-              <li>CSS3 <span>Layout & styling</span></li>
-              <li>JavaScript <span>Interaction</span></li>
-            </ul>
-          </article>
-          <article class="tool-group">
-            <span
-              class="tool-symbol"
-              aria-hidden="true"
-              >[ _ ]</span
+          </p>
+          <div
+            class="gallery-navigation"
+            role="group"
+            aria-label="Browse toolkit cards"
+            hidden
+          >
+            <button
+              class="gallery-scroll-button"
+              type="button"
+              data-gallery-scroll="-1"
+              aria-controls="toolkit-gallery"
+              disabled
             >
-            <h3>Behind the scenes</h3>
-            <p>Exploring what runs underneath.</p>
-            <ul>
-              <li>Docker <span>Containers</span></li>
-              <li>Nginx <span>Web serving</span></li>
-              <li>Linux <span>Systems</span></li>
-            </ul>
-          </article>
-          <article class="tool-group">
-            <span
-              class="tool-symbol"
-              aria-hidden="true"
-              >{ · }</span
+              Previous
+            </button>
+            <button
+              class="gallery-scroll-button"
+              type="button"
+              data-gallery-scroll="1"
+              aria-controls="toolkit-gallery"
             >
-            <h3>Making connections</h3>
-            <p>Understanding the bigger picture.</p>
-            <ul>
-              <li>Git <span>Version control</span></li>
-              <li>ns-3 <span>Network simulation</span></li>
-              <li>Networking <span>Routing & protocols</span></li>
-            </ul>
-          </article>
+              Next
+            </button>
+          </div>
         </div>
       </section>
-      <!-- Contact actions are revealed by script.js when profile.js has values. -->
+      <!-- The contact modal sends inquiries through the server; public links are optional. -->
       <section
         class="contact-section container"
         id="contact"
@@ -1329,31 +838,40 @@
       >
         <div class="contact-box">
           <div>
-            <p class="eyebrow">GOOD THINGS START WITH A CONVERSATION</p>
-            <h2 id="contact-title">
-              Let’s connect<br />
-              the dots<span>.</span>
-            </h2>
+            <p class="shell-command">
+              <span
+                class="prompt-dollar"
+                aria-hidden="true"
+                >$</span
+              >
+              cat contact.txt
+            </p>
+            <h2 id="contact-title">Let’s connect<span>_</span></h2>
             <p>
               A project, an idea, or something interesting to share?<br />
               I’d be glad to hear about it.
             </p>
           </div>
           <div class="contact-actions">
-            <a
-              class="button contact-email"
-              hidden
-              >Say hello
+            <button
+              class="button contact-open"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="contact-dialog"
+            >
+              Say hello
               <span
                 class="button-icon"
                 aria-hidden="true"
                 >+</span
-              ></a
+              >
+            </button>
+            <p class="contact-hint">Have something in mind? Send me a message.</p>
+            <a
+              class="text-link contact-email"
+              hidden
+              >Email me directly</a
             >
-            <p class="contact-pending">
-              Contact details are coming soon.<br />
-              Thanks for stopping by.
-            </p>
             <div
               class="social-links"
               aria-label="Social profiles"
@@ -1371,28 +889,6 @@
               role="status"
             ></span>
           </div>
-          <span
-            class="contact-decoration"
-            aria-hidden="true"
-            ><svg
-              viewBox="0 0 240 240"
-              fill="none"
-            >
-              <path
-                fill="currentColor"
-                opacity=".45"
-                d="m15 130 210-95-91 182-23-70Z"
-              />
-              <path
-                fill="currentColor"
-                d="m111 147 114-112-91 182Z"
-              />
-              <path
-                stroke="currentColor"
-                stroke-width="2"
-                d="m15 130 96 17L225 35"
-              /></svg
-          ></span>
         </div>
       </section>
     </main>
@@ -1402,22 +898,155 @@
         class="logo"
         href="#home"
         aria-label="Afiq, back to top"
-        >afiq<span>.</span></a
+        ><span class="prompt-user">afiq@omarchy</span><span class="logo-path">:~</span></a
       >
-      <p>© <span id="year">2026</span> Afiq. Built with curiosity.</p>
+      <p>© <span id="year">2026</span> Afiq.</p>
       <a
         class="text-link"
         href="#home"
         >Back to top</a
       >
     </footer>
+    <dialog
+      class="contact-dialog"
+      id="contact-dialog"
+      aria-labelledby="contact-dialog-title"
+      aria-describedby="contact-dialog-intro"
+    >
+      <div class="dialog-top">
+        <span class="eyebrow">$ mail --to afiq</span>
+        <button
+          class="contact-close icon-button"
+          type="button"
+          aria-label="Close contact form"
+        >
+          ×
+        </button>
+      </div>
+      <h2 id="contact-dialog-title">Let’s talk<span class="accent">_</span></h2>
+      <p id="contact-dialog-intro">
+        A project, a question, or just a hello. I’d love to hear from you.
+      </p>
+      <form
+        id="contact-form"
+        action="/api/public/contact"
+        method="post"
+      >
+        <fieldset class="contact-fields">
+          <legend class="sr-only">Your message and contact details</legend>
+          <label for="contact-message"
+            >Message
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              minlength="10"
+              maxlength="4000"
+              placeholder="Tell me what you have in mind…"
+              required
+              autofocus
+            ></textarea>
+          </label>
+          <div class="contact-field-row">
+            <label for="contact-name"
+              >Name
+              <input
+                id="contact-name"
+                name="fullName"
+                type="text"
+                autocomplete="name"
+                minlength="2"
+                maxlength="120"
+                required
+              />
+            </label>
+            <label for="contact-email"
+              >Email
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="254"
+                required
+              />
+            </label>
+          </div>
+          <div class="contact-field-row">
+            <label for="contact-organization"
+              >Organization
+              <input
+                id="contact-organization"
+                name="organization"
+                type="text"
+                autocomplete="organization"
+                minlength="2"
+                maxlength="160"
+                aria-describedby="contact-organization-hint"
+                required
+              />
+              <span
+                class="contact-field-hint"
+                id="contact-organization-hint"
+                >Use “Personal” if you’re reaching out for yourself.</span
+              >
+            </label>
+            <label for="contact-topic"
+              >Topic
+              <select
+                id="contact-topic"
+                name="topic"
+                required
+              >
+                <option
+                  value=""
+                  disabled
+                  selected
+                >
+                  Choose a topic
+                </option>
+                <option>Project inquiry</option>
+                <option>Collaboration</option>
+                <option>Technical question</option>
+                <option>Other</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+        <p class="contact-privacy">
+          Your details and message will be emailed to me so I can respond.
+        </p>
+        <p
+          class="contact-form-status"
+          id="contact-form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+        <div class="contact-form-actions">
+          <button
+            class="contact-cancel"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            class="button contact-submit"
+            type="submit"
+          >
+            Send message
+          </button>
+        </div>
+      </form>
+      <noscript>Please enable JavaScript to send a message using this form.</noscript>
+    </dialog>
     <!-- One dialog is populated with the details of the selected project. -->
     <dialog
       class="project-dialog"
       aria-labelledby="dialog-title"
     >
       <div class="dialog-top">
-        <span class="eyebrow">PROJECT NOTES</span
+        <span class="eyebrow">$ cat project-notes.md</span
         ><button
           class="dialog-close icon-button"
           type="button"

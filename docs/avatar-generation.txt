@@ -1,0 +1,22 @@
+Generated with the built-in imagegen tool, using frontend-web/assets/myself.jpeg
+as the likeness reference and transparent_background=true.
+
+Final generation prompt:
+Use case: stylized-concept.
+Asset type: eight-frame sprite sheet for a looping waving GIF on a personal website.
+Primary request: a NORMAL FLAT ICON AVATAR of the man in the input portrait. Think a simple friendly user-profile icon in a modern interface, built from basic solid-color shapes and clean uniform outlines. This replaces a previous avatar the user rejected as too realistic and anime-looking. The new drawing must be visibly simpler.
+Input image 1: likeness reference only. Recognizable details: short curly black hair, round glasses, medium tan skin, charcoal shirt, black hoodie.
+Style: minimal 2D vector-icon appearance rendered as a bitmap, about six solid colors, dark navy uniform rounded outlines, flat tan face, simple black dot eyes, one small curved smile, tiny simple nose, simple black hair silhouette with a few rounded curls. Head-and-shoulders avatar with normal friendly proportions and one raised waving hand beside the head. Minimal garment detail, no zipper teeth, no intricate folds. Absolutely no anime or manga, no realistic portrait rendering, no painterly brushwork, no gradients, no shading on skin, no detailed eyes, no glossy highlights, no facial texture, no blush, no 3D, no decorative props.
+Animation: eight equally sized square cells in an exact 4-column by 2-row grid, read left to right then top to bottom. In each cell, the same complete avatar is placed at exactly the same position and scale on transparent background. The torso, head, face and glasses remain identical and stationary; only the raised hand and wrist move in a friendly wave. Frames: inward tilt, half inward, upright, half outward, outward tilt, half outward, upright, half inward. These make a seamless loop. Keep fingers simple and readable.
+Composition: square cells with generous transparent margin around the hair, shoulders and waving hand. All artwork contained inside each cell. Entire canvas width is exactly twice its height, four columns by two rows. No grid lines, no cell borders, no circles or colored backdrop, no text, no labels, no buildings, no planes. Genuinely transparent background.
+
+Asset preparation:
+ImageMagick splits the generated 4-by-2 sprite sheet into eight square frames
+and encodes a transparent, looping, 512-by-512 GIF. Frames 0 through 6 last
+160 ms each; frame 7 lasts 900 ms. The second frame is saved as the static PNG.
+The wave is stored in the GIF; browser JavaScript only switches between the
+GIF and PNG for pause/play and reduced-motion preferences.
+
+Project assets:
+frontend-web/assets/afiq-avatar-wave.gif
+frontend-web/assets/afiq-avatar-still.png

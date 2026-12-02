@@ -1,0 +1,16 @@
+Generated with the built-in imagegen tool.
+Identity reference: frontend-web/assets/myself.jpeg.
+Composition reference: the official Persona starter-site screenshot from
+https://creativethemes.com/blocksy/starter-site/persona/
+The screenshot was used as a visual reference only.
+
+Use case: identity-preserve.
+Asset type: photorealistic landscape hero background for a personal portfolio website.
+Input image 1 is the ONLY identity reference: the owner Afiq, a young adult man with medium tan skin, short curly black hair, round thin wire glasses, light mustache and light chin stubble, black hoodie over a charcoal gray T-shirt. Preserve his exact recognizable facial proportions, face shape, nose, hairline, glasses and skin tone. Do not change his ethnicity or age.
+Input image 2 is a website screenshot for COMPOSITION AND PHOTOGRAPHIC STYLE ONLY. Use its low-key dark portrait treatment and right-side subject placement. Do not reproduce the man in that screenshot, his hat, his beard, his clothes, its text or its UI.
+Create a real studio head-and-shoulders photograph of Afiq, not an illustration. Natural relaxed closed-mouth expression, head facing the camera with a slight three-quarter turn, shoulders relaxed. Keep his curly hair and round glasses, black open hoodie and gray T-shirt. Soft restrained studio lighting from the upper left, natural skin texture, realistic photographic detail, deep shadows, subtle highlights. Background is plain neutral charcoal #242323 with no visible environment.
+Landscape composition, ideally 1536 by 1024: the subject's head and torso fill the RIGHT 58 percent, with the face large in the upper-right area. Top of his hair stays inside the canvas with a small top margin. Torso extends off the bottom edge. The entire LEFT 42 percent is empty charcoal negative space, without any face, arms or other objects, for live website heading text. Let the subject's shoulder fall off gently into the dark background towards the left. It should feel like a dark professional photographic portrait banner, closely matching the reference page's portrait scale and atmosphere.
+Do not include text, logos, captions, borders, buttons, buildings, forest, cable car, hands, additional people, hats, cartoon styling, anime, 3D rendering, painted skin or a different person's facial features.
+
+Project asset: frontend-web/assets/afiq-persona-hero.webp
+Encoded as WebP with ImageMagick for the website.

@@ -1,30 +1,77 @@
 # Afiq — Personal Portfolio
 
-A responsive portfolio about web development, networking, Linux, and containers. Built with HTML5,
-CSS3, and vanilla JavaScript, with local SVG illustrations and a paper-origami theme in the original
-green palette. There are no package dependencies, frontend frameworks, external fonts, or build
-step.
+A responsive, terminal-themed portfolio about web development, networking, Linux, and containers.
+Built with HTML5, CSS3, and vanilla JavaScript. The welcome hero pairs a short introduction with
+Omarchy’s official ASCII icon and wordmark on the right. Charcoal surfaces, monospace typography,
+colored shell prompts, and the original project artwork carry through every section.
 
-## Preview locally
+The frontend uses no frameworks, external fonts, or build step. A small Node.js server serves the
+portfolio and sends contact messages using Express and Nodemailer with Gmail SMTP.
 
-From the repository root:
+## Run locally
+
+Use Node.js 22.9 or newer. From the repository root:
 
 ```bash
-python3 -m http.server 8080 --directory frontend-web
+npm install
+cp .env.example .env
+chmod 600 .env
+npm start
 ```
 
-Open http://localhost:8080. Press Ctrl+C to stop. Python is an optional preview tool, not an
-application dependency.
+Open http://localhost:8080. `npm run dev` restarts the server when its source changes. A Python
+static server can still preview the appearance, but cannot send contact messages.
 
-## Preview with Docker
+## Contact email
+
+The **Say hello** button opens a native modal with message, name, email, organization, and topic
+fields. It supports Escape, backdrop dismissal, keyboard focus restoration, pending/success/error
+feedback, and preserving the draft when delivery fails. Enter `Personal` for the organization when
+contacting as an individual.
+
+Like API Marketplace, the server uses Nodemailer with Gmail SMTP. Configure these private values in
+`.env` or the deployment environment:
+
+- `CONTACT_TO_EMAIL`: destination mailbox.
+- `CONTACT_SMTP_USER`: Gmail account sending the email.
+- `CONTACT_SMTP_APP_PASSWORD`: that account’s Google App Password.
+
+Restart after changing the environment. Keep credentials out of `frontend-web/profile.js` and all
+other public files. `.env` is ignored by Git and excluded from Docker images. The local `.env` may
+reuse your existing API Marketplace contact settings; `.env.example` contains no password.
+
+`POST /api/public/contact` validates input, accepts only same-origin JSON requests, limits bodies to
+16 KB, and allows at most two simultaneous sends. Per-process limits allow five submissions per IP
+and fifty sitewide in fifteen minutes; counters reset on restart and are not shared across replicas.
+No database or message archive is created. Messages are delivered as plain text with the visitor’s
+email marked as unverified, using the configured Gmail sender and recipient rather than visitor
+addresses in the mail headers. Success means Gmail accepted the recipient; inbox delivery still
+depends on the mail provider.
+
+Behind an HTTPS reverse proxy, set `APP_ORIGIN` to the exact public origin, such as
+`https://portfolio.example.com`. Set `TRUSTED_PROXY_IPS` only to your own proxy IPs/CIDRs if you
+need limits based on the visitor IP. Without trusted proxies, limits use the direct connection
+address.
+
+## Run with Docker
 
 ```bash
 docker build -t personal-landing .
-docker run --rm -p 8081:80 personal-landing
+docker run --rm --env-file .env -p 8081:8080 personal-landing
 ```
 
-Open http://localhost:8081. Press Ctrl+C to stop. This uses the existing Nginx/Alpine Dockerfile; no
-deployment configuration was changed.
+Open http://localhost:8081. The image now runs the Node server on port **8080**, replacing the
+previous static Nginx process on port 80. Update any hosting target port to 8080 and supply the
+three contact settings as private runtime environment variables. If you override `PORT`, adjust the
+container port mapping to match.
+
+## Verification
+
+```bash
+npm test
+```
+
+Tests use an injected mail transport and never send real email.
 
 ## Make it yours
 
@@ -34,16 +81,33 @@ deployment configuration was changed.
   secrets.
 - `frontend-web/index.html`: introduction, about text, skills, project summaries, title, search
   description, social sharing text, and Person structured data.
-- `frontend-web/script.js`: expanded project descriptions and interactive behaviour.
-- `frontend-web/style.css`: base colours, typography, responsive layouts, and dark/light themes.
-- `frontend-web/origami.css`: paper texture, folded corners, sheet shadows, city colours, and
-  responsive origami styling. The inline city artwork is in `frontend-web/index.html`.
+- `frontend-web/projects.js`: expanded project descriptions, technologies, and notes.
+- `frontend-web/script.js`: navigation, theme, gallery, dialog, and contact behaviour, grouped into
+  scoped initialization functions.
+- `frontend-web/style.css`: the complete terminal theme, colors, monospace typography, responsive
+  layouts, and dark/light variants. Dark is the default; a new `portfolio-terminal-theme` storage
+  key keeps preferences independent from earlier designs.
+- The hero embeds the official Omarchy
+  [ASCII icon](https://github.com/omacom/omarchy/blob/quattro/icon.txt) and
+  [wordmark](https://github.com/omacom/omarchy/blob/quattro/logo.txt) as text in `index.html`.
+  Preserve their spaces and line breaks. The artwork caption highlights Omarchy as my current daily
+  driver.
+- Project cards use the existing `flow_card.png`, `api_card.png`, `hugegraph_card.png`, and
+  `gibble_card.png` assets. The Hybrid AOMDV-PWRR Protocol card uses `fyp.png`, fitted without
+  cropping the presentation slide. The portfolio and homelab cards retain their original CSS
+  illustrations. Artwork markup lives in `index.html` and its styles live in `style.css`.
+- `frontend-web/assets/myself-02.jpeg`: the photo used in the About section.
+
+The only active stylesheet is `style.css`. The origami, professional, and Persona stylesheets and
+unused avatar assets are retained for reference and are not loaded by the terminal theme.
+
 - `frontend-web/favicon.svg`: browser icon.
 
-Contact information is intentionally unset. The résumé button appears only after a path is supplied;
-no résumé or personal details have been invented. Project illustrations are conceptual; add real
-screenshots and verified project results when available. For a social preview image, add a raster
-image and an `og:image` meta tag using its full hosted URL.
+Public direct-email and social links remain optional. The contact form uses private server settings.
+The résumé button appears only after a path is supplied; no résumé details have been invented.
+Project illustrations are conceptual; add real screenshots and verified project results when
+available. For a social preview image, add a raster image and an `og:image` meta tag using its full
+hosted URL.
 
 The Projects gallery includes flow (03), TM API Marketplace (04), HugeGraph Portal (05), and Gibble
 (06), alongside the existing portfolio, networking, and homelab cards. Descriptions are based on the
@@ -51,10 +115,16 @@ local project documentation. Add public source or demo URLs to the matching keys
 when available.
 
 To add another project, duplicate a `project-card` article inside `project-gallery` in `index.html`,
-give its button a unique `data-project` key, and add the matching details to the `projects` object
-in `script.js`. Use `data-category="web"` or `"systems"` for the existing filters. The total count
+give its button a unique `data-project` key, and add the matching details to `portfolioProjects` in
+`projects.js`. Use `data-category="web"` or `"systems"` for the existing filters. The total count
 updates automatically when JavaScript runs; update the HTML count and initial status text as well
-for the initial page. Card artwork lives in `frontend-web/assets/`.
+for the initial page. Artwork markup lives alongside each card in `index.html`; project images live
+in `frontend-web/assets/`.
+
+Each card has a status tag above its project type. Update the text and `data-status` on its
+`tags-status` list item together: `in-development` (In Development), `completed` (Completed), or
+`in-review` (In Review). The three statuses have distinct colors in both light and dark mode; cards
+currently default to In Development.
 
 ## Source formatting
 
@@ -76,24 +146,30 @@ portfolio still require no npm installation or frontend build.
 
 ## Features
 
-- An original SVG origami city, a layered skyline background, folded-paper cards, and a gently
-  drifting paper plane. The artwork follows dark/light mode and respects reduced-motion preferences.
+- A “Welcome to my portfolio” hero with an introduction and project links on the left, and the
+  official Omarchy ASCII icon and wordmark on the right. On smaller screens, the artwork stacks
+  below the introduction without horizontal overflow.
+- One terminal theme across navigation, projects, About, toolkit, contact, footer, and dialogs.
+- Original images and illustrations for all seven projects, shell-command section labels, and a
+  personal portrait presented as an image file in the About section.
 
 - Responsive navigation with keyboard support and an Escape-to-close menu.
-- Dark/light theme selection, saved locally when browser storage is available.
-- Interactive explanation of the browser, frontend, Nginx, and Docker layers.
+- Dark/light terminal theme selection, saved locally when browser storage is available.
 - A horizontally scrolling project gallery with responsive card widths, touch swiping, Previous/Next
   controls, and Left/Right/Home/End keyboard navigation when the gallery is focused. Filters reset
   the gallery to its first matching card; navigation controls hide when all matches fit.
+- A matching toolkit gallery for Programming Languages, Languages, Systems, Operating Systems, and
+  Frameworks, with touch swiping, Previous/Next controls, and the same keyboard navigation as
+  Projects.
 - Accessible project filters and native modal project details with keyboard focus management.
-- Configurable contact, social, project, and résumé links; email copying on supported secure
-  contexts.
+- A contact modal with server-side Gmail delivery, validation, submission limits, and accessible
+  feedback; optional direct-email, social, project, and résumé links.
 - Skip link, visible focus indicators, reduced-motion support, and semantic sections.
 - Search and social metadata, structured data, a local favicon, and system fonts.
 
 ## Hosting
 
-The existing Dockerfile still serves `frontend-web` directly. No CI/CD, registry, hosting, or
-deployment changes have been made. No commit, push, or live deployment is part of this redesign.
-Your hosting provider can continue building the same Dockerfile from its configured Git branch when
-you choose to publish.
+Serve the portfolio through `npm start` or the supplied Node Docker image so the contact endpoint is
+available on the same origin as the page. Static-only hosting can display the site but cannot
+process contact submissions. Configure private Gmail settings and the public origin at runtime. No
+commit, push, or live deployment has been performed.

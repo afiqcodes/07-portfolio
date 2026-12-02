@@ -1,6 +1,13 @@
-# Nginx serves the static frontend directly; no build step is needed.
-FROM nginx:alpine
+# The Node server serves the frontend and sends contact inquiries through Gmail.
+FROM node:24-alpine
 
-COPY frontend-web /usr/share/nginx/html/
+WORKDIR /app
+ENV NODE_ENV=production PORT=8080
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY server ./server
+COPY frontend-web ./frontend-web
 
-EXPOSE 80
+USER node
+EXPOSE 8080
+CMD ["node", "server/index.js"]
