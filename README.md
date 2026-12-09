@@ -172,6 +172,8 @@ portfolio still require no npm installation or frontend build.
 
 - Responsive navigation with keyboard support, 44-pixel tap targets, and an Escape-to-close menu on
   phones and tablets up to 850 pixels wide.
+- Navigation links have no background highlight; the current section remains identified for
+  assistive technology, and keyboard focus stays visible.
 - Light/dark retro theme selection, saved locally when browser storage is available. The mobile
   browser's toolbar follows the black navigation header in both modes.
 - A horizontally scrolling project gallery with responsive card widths, touch swiping, Previous/Next
