@@ -1,7 +1,7 @@
 <!doctype html>
 <html
   lang="en"
-  data-theme="dark"
+  data-theme="light"
 >
   <head>
     <!-- Page metadata and social previews. -->
@@ -12,11 +12,11 @@
     />
     <meta
       name="color-scheme"
-      content="dark light"
+      content="light dark"
     />
     <meta
       name="theme-color"
-      content="#202020"
+      content="#202321"
     />
     <meta
       name="description"
@@ -44,7 +44,7 @@
       href="favicon.svg"
       type="image/svg+xml"
     />
-    <!-- A single terminal theme styles every section. -->
+    <!-- A playful retro theme styles every section, with a matching dark palette. -->
     <link
       rel="stylesheet"
       href="style.css"
@@ -64,6 +64,10 @@
     ></script>
     <script
       src="script.js"
+      defer
+    ></script>
+    <script
+      src="os-logos.js"
       defer
     ></script>
     <script
@@ -92,22 +96,22 @@
           class="logo"
           href="#home"
           aria-label="Afiq, home"
-          ><span class="prompt-user">afiq@omarchy</span><span class="logo-path">:~</span></a
+          ><span class="prompt-user">eyyitzafiq</span></a
         >
         <nav
           class="nav"
           id="navigation"
           aria-label="Main navigation"
         >
-          <a href="#projects">./projects</a><a href="#about">./about</a
-          ><a href="#toolkit">./toolkit</a><a href="#contact">./contact</a>
+          <a href="#projects">Projects</a><a href="#about">About Me</a
+          ><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
         </nav>
         <div class="header-controls">
           <button
             class="theme-toggle icon-button"
             type="button"
-            aria-label="Switch to light theme"
-            title="Switch to light theme"
+            aria-label="Switch to dark theme"
+            title="Switch to dark theme"
           >
             <svg
               class="sun-icon"
@@ -150,7 +154,7 @@
       </div>
     </header>
     <main id="main">
-      <!-- Welcome hero. ASCII artwork keeps its exact whitespace. -->
+      <!-- Welcome hero with rotating ASCII operating system logos. -->
       <section
         class="hero container"
         id="home"
@@ -177,26 +181,57 @@
         </div>
         <figure
           class="hero-art"
-          aria-label="Operating system ASCII wordmarks"
+          aria-label="Retro desktop computer with operating system ASCII logos"
         >
-          <button
-            class="wordmark-next"
-            type="button"
-            aria-label="Omarchy ASCII wordmark"
-            disabled
-          >
-            <!-- prettier-ignore -->
-            <span class="os-wordmark" aria-hidden="true">                 ▄▄▄
- ▄█████▄    ▄███████████▄    ▄███████   ▄███████   ▄███████   ▄█   █▄    ▄█   █▄
-███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
-███   ███  ███   ███   ███  ███   ███  ███   ███  ███   █▀   ███   ███  ███   ███
-███   ███  ███   ███   ███ ▄███▄▄▄███ ▄███▄▄▄██▀  ███       ▄███▄▄▄███▄ ███▄▄▄███
-███   ███  ███   ███   ███ ▀███▀▀▀███ ▀███▀▀▀▀    ███      ▀▀███▀▀▀███  ▀▀▀▀▀▀███
-███   ███  ███   ███   ███  ███   ███ ██████████  ███   █▄   ███   ███  ▄██   ███
-███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
- ▀█████▀    ▀█   ███   █▀   ███   █▀   ███   ███  ███████▀   ███   █▀    ▀█████▀
-                                       ███   █▀</span>
-          </button>
+          <div class="computer-monitor">
+            <div class="computer-bezel">
+              <button
+                class="os-logo-next computer-screen"
+                type="button"
+                aria-label="Omarchy ASCII logo"
+                disabled
+              >
+                <!-- prettier-ignore -->
+                <pre class="os-logo" aria-hidden="true">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@%+++++++++++++++#@@#+++++++++++++++%@@
+@@*               -@@-               *@@
+@@*  =############%@@-       =####=  *@@
+@@*  *@@#############:       =##@@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@%##%@%.                      .%@*  *@@
+@@%##%@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@%.                      .%@*  *@@
+@@*  *@@########################@@*  *@@
+@@*  =############%@@%############=  *@@
+@@*               -@@-               *@@
+@@%+++++++++++++++#@@- .+++++++++++++%@@
+@@@@@@@@@@@@@@@@@@@@@- .%@@@@@@@@@@@@@@@</pre>
+              </button>
+            </div>
+            <div class="computer-controls" aria-hidden="true">
+              <span class="computer-vents"></span>
+              <span class="computer-badge"></span>
+              <span class="computer-power"><i></i><b></b></span>
+            </div>
+          </div>
+          <div class="computer-stand" aria-hidden="true"></div>
+          <div class="computer-foot" aria-hidden="true"></div>
+          <div class="computer-keyboard" aria-hidden="true">
+            <span class="keyboard-row"></span>
+            <span class="keyboard-row"></span>
+            <span class="keyboard-row"></span>
+            <span class="keyboard-spacebar"></span>
+          </div>
         </figure>
       </section>
       <div class="interest-strip">

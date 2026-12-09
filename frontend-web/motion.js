@@ -3,9 +3,9 @@
 
   const root = document.documentElement;
   const hero = document.querySelector('.hero-art');
-  const playground = hero?.querySelector('.wordmark-next');
-  const wordmark = hero?.querySelector('.os-wordmark');
-  if (!playground || !wordmark) return;
+  const logoButton = hero?.querySelector('.os-logo-next');
+  const logo = hero?.querySelector('.os-logo');
+  if (!logoButton || !logo || !window.portfolioOSLogos?.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = document.querySelector('.motion-toggle');
@@ -20,7 +20,7 @@
   }
 
   const motionEnabled = () => preference && !reducedMotion.matches;
-  const syncWordmark = initWordmark();
+  const syncOSLogos = initOSLogos();
 
   function animate(element, keyframes, options) {
     if (!motionEnabled() || typeof element.animate !== 'function') return;
@@ -45,7 +45,7 @@
     if (!enabled) {
       animations.forEach((animation) => animation.cancel());
     }
-    syncWordmark();
+    syncOSLogos();
     // Keep the existing horizontal galleries in sync with this control.
     window.dispatchEvent(new Event('portfolio:motionchange'));
   }
@@ -63,58 +63,10 @@
   applyMotion();
   toggle.hidden = false;
 
-  // Every name shares an 81-column, 10-row canvas, preserving the original wordmark.
-  function initWordmark() {
+  // Every ASCII logo shares a 40-column, 24-row frame to prevent layout shifts.
+  function initOSLogos() {
     const interval = 4000;
-    const font = {
-      A: '01110/10001/10001/11111/10001/10001/10001',
-      B: '11110/10001/10001/11110/10001/10001/11110',
-      D: '11110/10001/10001/10001/10001/10001/11110',
-      I: '11111/00100/00100/00100/00100/00100/11111',
-      K: '10001/10010/10100/11000/10100/10010/10001',
-      L: '10000/10000/10000/10000/10000/10000/11111',
-      N: '10001/11001/11001/10101/10011/10011/10001',
-      O: '01110/10001/10001/10001/10001/10001/01110',
-      P: '11110/10001/10001/11110/10000/10000/10000',
-      S: '01111/10000/10000/01110/00001/00001/11110',
-      T: '11111/00100/00100/00100/00100/00100/00100',
-      U: '10001/10001/10001/10001/10001/10001/01110',
-      W: '10001/10001/10001/10101/10101/11011/10001',
-      Y: '10001/10001/01010/00100/00100/00100/00100',
-    };
-
-    function canvas(text) {
-      const lines = text.split('\n');
-      const left = Math.max(
-        0,
-        Math.floor((81 - Math.max(...lines.map((line) => line.length))) / 2),
-      );
-      const top = Math.floor((10 - lines.length) / 2);
-      return Array.from({ length: 10 }, (_, row) =>
-        (' '.repeat(left) + (lines[row - top] || '')).padEnd(81),
-      ).join('\n');
-    }
-
-    function lettering(name) {
-      return canvas(
-        Array.from({ length: 7 }, (_, row) =>
-          [...name.toUpperCase()]
-            .map((letter) => {
-              const pixels = font[letter].split('/')[row];
-              return pixels.replace(/[01]/g, (pixel) => (pixel === '1' ? '██' : '  '));
-            })
-            .join(' '),
-        ).join('\n'),
-      );
-    }
-
-    const names = [
-      { label: 'Omarchy', art: canvas(wordmark.textContent) },
-      ...['Ubuntu', 'Kali', 'PuppyOS', 'Windows'].map((label) => ({
-        label,
-        art: lettering(label),
-      })),
-    ];
+    const systems = window.portfolioOSLogos;
     let selected = 0;
     let timer = 0;
     let hovered = false;
@@ -123,12 +75,13 @@
     let transition;
 
     function render() {
-      const name = names[selected];
-      wordmark.textContent = name.art;
-      hero.dataset.os = name.label.toLowerCase();
-      playground.setAttribute(
+      const system = systems[selected];
+      logo.textContent = system.lines.map((line) => line.padEnd(40, ' ')).join('\n');
+      hero.dataset.os = system.id;
+      logoButton.title = `${system.label} — show next operating system`;
+      logoButton.setAttribute(
         'aria-label',
-        `${name.label} ASCII wordmark. Show next operating system.`,
+        `${system.label} ASCII logo. Show next operating system.`,
       );
     }
 
@@ -147,38 +100,38 @@
 
     function next() {
       transition?.cancel();
-      selected = (selected + 1) % names.length;
+      selected = (selected + 1) % systems.length;
       render();
       transition = animate(
-        wordmark,
+        logo,
         [
-          { opacity: 0.25, transform: 'translateY(6px)' },
-          { opacity: 1, transform: 'none' },
+          { opacity: 0.25 },
+          { opacity: 1 },
         ],
         { duration: 420, easing: 'ease-out' },
       );
       schedule();
     }
 
-    playground.addEventListener('click', next);
-    playground.addEventListener('pointerenter', (event) => {
+    logoButton.addEventListener('click', next);
+    logoButton.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'mouse') return;
       hovered = true;
       schedule();
     });
-    playground.addEventListener('pointerleave', () => {
+    logoButton.addEventListener('pointerleave', () => {
       hovered = false;
       schedule();
     });
-    playground.addEventListener('focus', () => {
-      keyboardFocus = playground.matches(':focus-visible');
+    logoButton.addEventListener('focus', () => {
+      keyboardFocus = logoButton.matches(':focus-visible');
       schedule();
     });
-    playground.addEventListener('keydown', (event) => {
+    logoButton.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' || event.key === ' ') keyboardFocus = true;
       schedule();
     });
-    playground.addEventListener(
+    logoButton.addEventListener(
       'pointerdown',
       () => {
         keyboardFocus = false;
@@ -186,7 +139,7 @@
       },
       { passive: true },
     );
-    playground.addEventListener('blur', () => {
+    logoButton.addEventListener('blur', () => {
       keyboardFocus = false;
       schedule();
     });
@@ -200,7 +153,7 @@
         { threshold: 0 },
       ).observe(hero);
     }
-    playground.disabled = false;
+    logoButton.disabled = false;
     render();
     return sync;
   }

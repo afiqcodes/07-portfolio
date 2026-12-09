@@ -1,41 +1,68 @@
-/* Terminal portfolio: a welcome hero, ASCII artwork, and shell-inspired sections. */
+/* Reference palette: cool gray, acid yellow, white, black, and small red accents. */
 :root {
-  color-scheme: dark;
-  --bg: #202020;
-  --surface: #252525;
-  --surface-high: #303030;
-  --panel: #1b1b1b;
-  --text: #e5e3dc;
-  --muted: #a4a49e;
-  --line: #42423e;
-  --accent: #b5cc83;
-  --accent-ink: #1c2418;
-  --blue: #95b9d1;
-  --yellow: #dcc58d;
-  --purple: #bda3c7;
-  --status-development: var(--yellow);
-  --status-completed: var(--accent);
-  --status-review: var(--purple);
+  color-scheme: light;
+  --bg: #e8edf0;
+  --surface: #ffffff;
+  --surface-high: #dbe2e5;
+  --panel: #ffffff;
+  --text: #202321;
+  --muted: #535b5e;
+  --line: #202321;
+  --shadow: #202321;
+  --accent: #bf293b;
+  --accent-ink: #ffffff;
+  --blue: #334b55;
+  --yellow: #625b00;
+  --purple: #5e4b83;
+  --button: #c42b3e;
+  --button-hover: #9c1e2e;
+  --button-ink: #ffffff;
+  --section-tint: #e4e500;
+  --soft-purple: #eeedf5;
+  --soft-yellow: #e4e500;
+  --soft-blue: #e8edf0;
+  --band-bg: #e4e500;
+  --band-ink: #202321;
+  --header-bg: #202321;
+  --header-ink: #ffffff;
+  --dots: #d1dde2;
+  --status-development: #6f5600;
+  --status-completed: #276244;
+  --status-review: #5e4b83;
   --page-gutter: clamp(20px, 4vw, 48px);
+  --body: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  --display: Georgia, 'Times New Roman', serif;
   --mono:
     'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Cascadia Code', 'DejaVu Sans Mono',
     'Liberation Mono', monospace;
 }
 
-html[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f3f2ed;
-  --surface: #eae9e2;
-  --surface-high: #dfded5;
-  --panel: #eeede6;
-  --text: #30332c;
-  --muted: #606357;
-  --line: #c5c7bb;
-  --accent: #48632b;
-  --accent-ink: #ffffff;
-  --blue: #305c79;
-  --yellow: #79601f;
-  --purple: #775084;
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #191e21;
+  --surface: #252c30;
+  --surface-high: #343e44;
+  --panel: #20272b;
+  --text: #f3f5ef;
+  --muted: #bec9ce;
+  --line: #aab7bc;
+  --shadow: #070b0d;
+  --accent: #ff8995;
+  --accent-ink: #191e21;
+  --blue: #d1dce2;
+  --yellow: #e4e500;
+  --purple: #d0c5ed;
+  --button: #ed7685;
+  --button-hover: #ff95a1;
+  --button-ink: #191e21;
+  --section-tint: #333a1a;
+  --soft-purple: #34313f;
+  --soft-yellow: #3c3f15;
+  --soft-blue: #303b42;
+  --dots: #354149;
+  --status-development: #e4e500;
+  --status-completed: #b9e2c4;
+  --status-review: #d0c5ed;
 }
 
 * {
@@ -48,8 +75,10 @@ html {
 body {
   margin: 0;
   background: var(--bg);
+  background-image: radial-gradient(var(--dots) 0.7px, transparent 0.7px);
+  background-size: 16px 16px;
   color: var(--text);
-  font-family: var(--mono);
+  font-family: var(--body);
   font-size: 1rem;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
@@ -69,8 +98,34 @@ dd {
 h1,
 h2,
 h3 {
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
+}
+h1,
+h2 {
+  font-family: var(--display);
+}
+.logo,
+.nav,
+.hero-eyebrow,
+.shell-command,
+.button,
+.text-link,
+.filter,
+.project-type,
+.tags,
+.tags-status,
+.project-open,
+.gallery-hint,
+.gallery-scroll-button,
+.interest-strip,
+.eyebrow,
+.portrait-file,
+.about-caption > span,
+.tool-group h3,
+.tool-group li,
+.footer-actions {
+  font-family: var(--mono);
 }
 a {
   color: inherit;
@@ -165,8 +220,9 @@ main section,
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+  color: var(--header-ink);
+  border-bottom: 2px solid var(--line);
 }
 .header-inner {
   display: flex;
@@ -179,8 +235,14 @@ main section,
   font-weight: 600;
   white-space: nowrap;
 }
+.logo .prompt-user {
+  color: var(--text);
+}
+.site-header .logo .prompt-user {
+  color: var(--header-ink);
+}
 .logo-path {
-  color: var(--blue);
+  color: var(--accent);
 }
 .nav {
   display: flex;
@@ -189,13 +251,15 @@ main section,
   margin-left: auto;
 }
 .nav a {
-  padding-block: 12px;
-  color: var(--muted);
+  padding: 7px 10px;
+  color: var(--header-ink);
   font-size: 0.875rem;
 }
 .nav a:hover,
 .nav a[aria-current] {
-  color: var(--accent);
+  color: var(--band-ink);
+  background: var(--band-bg);
+  border-radius: 5px;
 }
 .header-controls {
   display: flex;
@@ -206,13 +270,15 @@ main section,
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 .icon-button:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: var(--blue);
+  background: var(--soft-yellow);
 }
 .theme-toggle svg {
   width: 18px;
@@ -231,7 +297,7 @@ html[data-theme='light'] .moon-icon {
   display: none;
 }
 
-/* A welcoming introduction with Omarchy ASCII artwork on the right. */
+/* A welcoming introduction with ASCII operating system logos on the right. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
@@ -243,18 +309,24 @@ html[data-theme='light'] .moon-icon {
   min-width: 0;
 }
 .hero-eyebrow {
+  display: inline-block;
   margin-bottom: 20px;
-  color: var(--blue);
-  font-size: 0.875rem;
+  padding: 4px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 5px;
+  background: var(--soft-yellow);
+  color: var(--text);
+  font-size: 0.75rem;
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 .hero h1 {
-  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.045em;
+  font-size: clamp(3rem, 5.5vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
 }
 .hero h1 span {
   display: block;
-  color: var(--accent);
+  color: var(--text);
 }
 .hero-description {
   max-width: 540px;
@@ -271,27 +343,216 @@ html[data-theme='light'] .moon-icon {
   margin-top: 32px;
 }
 .hero-art {
+  --os-logo-font-size: clamp(7px, 0.8vw, 10px);
   width: 100%;
-  max-width: 460px;
+  max-width: 420px;
   min-width: 0;
   justify-self: end;
-  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 12px;
 }
-.hero-art .os-wordmark {
+.hero-art::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 5% 3px 10%;
+  height: 20px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--shadow) 22%, transparent);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* A CSS-built beige CRT keeps the ASCII screen sharp and interactive at every size. */
+.computer-monitor {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% - 16px);
+  margin-inline: auto;
+  padding: 3.5% 3.5% 2%;
+  border: 2px solid #77786a;
+  border-radius: 16px 14px 12px 12px;
+  background: linear-gradient(125deg, #eeebd9 0%, #d8d6c1 55%, #b9bca7 100%);
+  box-shadow:
+    inset 3px 3px 1px #fffde9,
+    inset -4px -4px 1px #a1a58e,
+    3px 5px 0 #656b5c;
+}
+.computer-monitor::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 9px -12px -5px auto;
+  width: 16px;
+  border: 1px solid #747968;
+  border-radius: 0 7px 7px 0;
+  background: repeating-linear-gradient(0deg, #a4aa94 0 5px, #929981 5px 7px);
+  transform: skewY(16deg);
+}
+.computer-bezel {
+  padding: 2%;
+  border: 1px solid #7a8071;
+  border-radius: 13px 13px 17px 17px;
+  background: linear-gradient(140deg, #858a77, #b7bca4 42%, #f1eedb);
+  box-shadow: 0 1px 0 #fff9;
+}
+.computer-screen.os-logo-next {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  overflow: hidden;
+  border: 2px solid #494e46;
+  border-radius: 10px 10px 14px 14px;
+  background: radial-gradient(ellipse at 45% 40%, #f7f8ef 0%, #e1e6dc 65%, #b7beb3 100%);
+  box-shadow:
+    inset 0 0 16px #303a4240,
+    0 1px 1px #fffa;
+}
+.computer-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(125deg, #ffffff12, transparent 35%),
+    repeating-linear-gradient(0deg, transparent 0 2px, #0001 2px 3px);
+  pointer-events: none;
+}
+.computer-screen.os-logo-next:focus-visible {
+  outline: 3px solid #bf293b;
+  outline-offset: 3px;
+}
+.hero-art .os-logo {
   display: block;
-  width: max-content;
+  width: 40ch;
+  height: 24em;
   margin: 0 auto;
   font-family: var(--mono);
-  font-size: 1.95cqw;
-  font-weight: 400;
-  line-height: 1.15;
+  font-size: var(--os-logo-font-size);
+  font-weight: 600;
+  line-height: 1;
   letter-spacing: 0;
   white-space: pre;
-  color: var(--accent);
+  text-align: left;
+  color: #292f2b;
+  text-shadow: 0 0 2px #292f2b20;
+}
+.hero-art[data-os='ubuntu'] .os-logo {
+  color: #ad2739;
+}
+.hero-art[data-os='kali'] .os-logo {
+  color: #5e4b83;
+}
+.hero-art[data-os='windows'] .os-logo {
+  color: #334b73;
+}
+.computer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 36px;
+  padding: 7px 3px 0;
+}
+.computer-vents {
+  width: 30%;
+  height: 15px;
+  background: repeating-linear-gradient(90deg, #7b8270 0 1px, transparent 1px 4px);
+}
+.computer-badge {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #78679a;
+  border-radius: 2px;
+  background: #aa8fd3;
+  box-shadow: inset 1px 1px 0 #d8c4f6, 1px 1px 0 #87907b;
+}
+.computer-power {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.computer-power i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b9ec85;
+  box-shadow: 0 0 3px #89b86c;
+}
+.computer-power b {
+  width: 19px;
+  height: 11px;
+  border: 1px solid #8c9380;
+  border-radius: 2px;
+  background: #c2c8b2;
+  box-shadow: inset 1px 1px 0 #f1f0d9, 1px 1px 0 #8b9381;
+}
+.computer-stand {
+  position: relative;
+  z-index: -1;
+  width: 24%;
+  height: 25px;
+  margin-inline: auto;
+  background: linear-gradient(90deg, #b4baa2, #d9ddc6 40%, #959e86);
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+.computer-foot {
+  width: 46%;
+  height: 12px;
+  margin: -2px auto 8px;
+  border: 1px solid #8c9380;
+  border-bottom: 3px solid #8c9380;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(#ecebd7, #bbc2a9);
+}
+.computer-keyboard {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr) 1.2fr;
+  gap: 3px;
+  width: 90%;
+  height: 65px;
+  margin-inline: auto;
+  padding: 6px 8% 7px;
+  border: 1px solid #969b86;
+  border-bottom: 7px solid #a2aa92;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #ebe9d4, #c6ccb5);
+  box-shadow: inset 2px 2px 0 #fffbe5, 3px 3px 0 #858f78;
+  transform: perspective(500px) rotateX(25deg) skewX(-7deg);
+}
+.keyboard-row {
+  position: relative;
+  border: 1px solid #969e87;
+  border-radius: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    #d8dbc5 0 calc(8.333% - 2px),
+    #8f9981 calc(8.333% - 2px) 8.333%
+  );
+  box-shadow: inset 0 1px 0 #fffde7;
+}
+.keyboard-row:nth-child(2)::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 24%;
+  border-right: 2px solid #939d85;
+  background: repeating-linear-gradient(90deg, #b8a1d8 0 30%, #8e7aa9 30% 33.333%);
+}
+.keyboard-spacebar {
+  width: 44%;
+  justify-self: center;
+  border: 1px solid #8b7e9c;
+  border-radius: 2px;
+  background: #bca6d8;
+  box-shadow: inset 0 1px 0 #dfc9f9;
 }
 .shell-command {
-  font-size: 0.9375rem;
-  color: var(--text);
+  font-size: 0.75rem;
+  color: var(--blue);
   overflow-wrap: anywhere;
 }
 .button {
@@ -300,21 +561,25 @@ html[data-theme='light'] .moon-icon {
   justify-content: center;
   min-height: 44px;
   padding: 10px 16px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  border-radius: 7px;
   background: var(--surface);
   color: var(--text);
   font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 4px 4px 0 var(--shadow);
 }
 .button-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
+  background: var(--button);
+  color: var(--button-ink);
 }
 .button:hover {
-  border-color: var(--accent);
+  background: var(--soft-yellow);
 }
-.button-primary:hover {
-  filter: brightness(1.08);
+.button-primary:hover,
+.contact-open:hover {
+  background: var(--button-hover);
+  color: var(--button-ink);
 }
 .text-link {
   display: inline-flex;
@@ -332,7 +597,8 @@ html[data-theme='light'] .moon-icon {
   margin-left: 12px;
 }
 .interest-strip {
-  border-block: 1px solid var(--line);
+  border-block: 2px solid var(--line);
+  background: var(--band-bg);
 }
 .interest-strip > .container {
   display: flex;
@@ -342,7 +608,7 @@ html[data-theme='light'] .moon-icon {
   padding-block: 20px;
 }
 .interest-strip p {
-  color: var(--muted);
+  color: var(--band-ink);
   font-size: 0.8125rem;
 }
 .interest-items {
@@ -350,14 +616,17 @@ html[data-theme='light'] .moon-icon {
   gap: 22px;
   flex-wrap: wrap;
   font-size: 0.8125rem;
-  color: var(--blue);
+  color: var(--band-ink);
+}
+.interest-strip .prompt-dollar {
+  color: #ad2739;
 }
 .interest-items span::before {
-  content: './';
-  color: var(--muted);
+  content: '+ ';
+  color: #ad2739;
 }
 
-/* Each section reads as the next command in the same terminal session. */
+/* Small shell labels sit above expressive retro display headings. */
 .section {
   padding-block: 76px;
 }
@@ -370,7 +639,7 @@ html[data-theme='light'] .moon-icon {
 }
 .section-heading h2,
 .about-copy h2 {
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   margin-top: 13px;
 }
 .section-intro {
@@ -385,7 +654,7 @@ html[data-theme='light'] .moon-icon {
   letter-spacing: 0.04em;
 }
 
-/* Original project images and illustrations sit inside terminal-themed cards. */
+/* Original project images and illustrations sit inside chunky retro cards. */
 .project-filters {
   display: flex;
   flex-wrap: wrap;
@@ -393,17 +662,20 @@ html[data-theme='light'] .moon-icon {
   margin-bottom: 26px;
 }
 .filter {
-  padding: 7px 6px;
+  padding: 7px 12px;
   min-height: 44px;
-  background: transparent;
-  color: var(--muted);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
   font-size: 0.875rem;
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 .filter::before {
-  content: '[ ';
+  content: none;
 }
 .filter::after {
-  content: ' ]';
+  content: none;
 }
 .filter span {
   color: var(--muted);
@@ -412,10 +684,11 @@ html[data-theme='light'] .moon-icon {
 }
 .filter:hover,
 .filter.active {
-  color: var(--accent);
+  color: var(--text);
+  background: var(--soft-yellow);
 }
 .filter.active {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  background: var(--soft-yellow);
 }
 .gallery-shell {
   min-width: 0;
@@ -443,18 +716,21 @@ html[data-theme='light'] .moon-icon {
   flex-direction: column;
   min-width: 0;
   scroll-snap-align: start;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--shadow);
 }
 .project-card:hover {
-  border-color: var(--muted);
+  border-color: var(--line);
 }
 .project-art {
   height: 255px;
   flex-shrink: 0;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  border-radius: 10px 10px 0 0;
 }
 
 /* Project images share a frame with the original CSS illustrations. */
@@ -467,8 +743,8 @@ html[data-theme='light'] .moon-icon {
 .art-flow,
 .art-gibble,
 .art-web {
-  background: #d2e9b6;
-  color: #304b24;
+  background: #e4e500;
+  color: #202321;
 }
 
 .art-marketplace {
@@ -499,9 +775,9 @@ html[data-theme='light'] .moon-icon {
   left: 50%;
   width: 73%;
   transform: translateX(-50%) rotate(-6deg) skewY(2deg);
-  border: 1px solid #9db887;
-  background: #15241b;
-  box-shadow: 10px 15px 0 #8baa7040;
+  border: 1px solid #92998b;
+  background: #202321;
+  box-shadow: 10px 15px 0 #20232130;
   overflow: hidden;
 }
 
@@ -511,9 +787,9 @@ html[data-theme='light'] .moon-icon {
   padding: 8px 12px;
   font-family: var(--mono);
   font-size: 0.5rem;
-  background: #203326;
-  color: #bed1b6;
-  border-bottom: 1px solid #40523a;
+  background: #343a3d;
+  color: #eef2e9;
+  border-bottom: 1px solid #68716c;
 }
 
 .mini-content {
@@ -522,7 +798,7 @@ html[data-theme='light'] .moon-icon {
 
 .mini-tag {
   font-family: var(--mono);
-  color: #c4ed9a;
+  color: #e4e500;
   font-size: 0.45rem;
   letter-spacing: 0.1em;
 }
@@ -537,7 +813,7 @@ html[data-theme='light'] .moon-icon {
 }
 
 .mini-content strong span {
-  color: #b9f488;
+  color: #e4e500;
 }
 
 .mini-line {
@@ -555,7 +831,7 @@ html[data-theme='light'] .moon-icon {
 .mini-button {
   width: 48px;
   height: 12px;
-  background: #b9f488;
+  background: #e4e500;
   margin-top: 12px;
   border-radius: 2px;
 }
@@ -564,12 +840,12 @@ html[data-theme='light'] .moon-icon {
   position: absolute;
   bottom: 15px;
   right: 15px;
-  background: #e9f4de;
-  color: #2d4622;
+  background: #ffffff;
+  color: #202321;
   padding: 7px 11px;
   font-family: var(--mono);
   font-size: 0.6rem;
-  border: 1px solid #adc592;
+  border: 1px solid #92998b;
   transform: rotate(3deg);
 }
 
@@ -670,11 +946,23 @@ html[data-theme='light'] .moon-icon {
 }
 .tags-status li {
   --status-color: var(--status-development);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--status-color) 8%, var(--surface));
   color: var(--status-color);
   font-size: 0.75rem;
 }
 .tags-status li::before {
-  content: ':: ';
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
 }
 .tags-status [data-status='completed'] {
   --status-color: var(--status-completed);
@@ -689,7 +977,7 @@ html[data-theme='light'] .moon-icon {
   letter-spacing: 0.025em;
 }
 .project-content h3 {
-  color: var(--accent);
+  color: var(--text);
   font-size: 1.125rem;
   margin-top: 11px;
 }
@@ -706,16 +994,17 @@ html[data-theme='light'] .moon-icon {
   padding-top: 20px;
 }
 .tags li {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--soft-blue);
   color: var(--blue);
   font-size: 0.75rem;
 }
 .tags li::before {
-  content: '[';
-  color: var(--muted);
+  content: none;
 }
 .tags li::after {
-  content: ']';
-  color: var(--muted);
+  content: none;
 }
 .project-open {
   display: flex;
@@ -723,11 +1012,12 @@ html[data-theme='light'] .moon-icon {
   justify-content: space-between;
   gap: 10px;
   margin-top: 0;
-  padding: 15px 0 0;
+  padding: 8px 12px;
   min-height: 44px;
   text-align: left;
-  border-top: 1px dashed var(--line);
-  background: transparent;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--soft-blue);
   color: var(--text);
   font-size: 0.8125rem;
 }
@@ -735,7 +1025,8 @@ html[data-theme='light'] .moon-icon {
   color: var(--accent);
 }
 .project-open:hover {
-  color: var(--accent);
+  color: var(--blue);
+  background: var(--soft-yellow);
 }
 .gallery-footer {
   display: flex;
@@ -755,14 +1046,17 @@ html[data-theme='light'] .moon-icon {
 }
 .gallery-scroll-button {
   min-height: 44px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  border-radius: 6px;
   padding: 8px 13px;
-  background: transparent;
+  background: var(--surface);
   color: var(--text);
   font-size: 0.8125rem;
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 .gallery-scroll-button:hover:not(:disabled) {
-  border-color: var(--accent);
+  border-color: var(--line);
+  background: var(--soft-yellow);
   color: var(--accent);
 }
 .gallery-scroll-button:disabled {
@@ -782,7 +1076,8 @@ html[data-theme='light'] .moon-icon {
 
 /* About retains the personal portrait, presented as an image file. */
 .about-section {
-  border-block: 1px solid var(--line);
+  border-block: 2px solid var(--line);
+  background: var(--section-tint);
   padding-block: 76px;
 }
 .about-layout {
@@ -792,7 +1087,10 @@ html[data-theme='light'] .moon-icon {
   align-items: start;
 }
 .about-visual {
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 7px 7px 0 var(--shadow);
   min-width: 0;
   margin-top: 8px;
 }
@@ -802,8 +1100,9 @@ html[data-theme='light'] .moon-icon {
   gap: 10px;
   padding: 10px 15px;
   color: var(--muted);
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  background: var(--soft-yellow);
+  border-bottom: 2px solid var(--line);
+  border-radius: 8px 8px 0 0;
   font-size: 0.75rem;
 }
 .portrait-file > span:last-child {
@@ -815,11 +1114,11 @@ html[data-theme='light'] .moon-icon {
   aspect-ratio: 1.1;
   object-fit: cover;
   object-position: center 35%;
-  filter: saturate(0.6);
+  filter: saturate(0.85);
 }
 .about-caption {
   padding: 18px 20px;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--line);
 }
 .about-caption > span {
   color: var(--muted);
@@ -871,14 +1170,26 @@ html[data-theme='light'] .moon-icon {
   min-width: 0;
   padding: 24px;
   scroll-snap-align: start;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 2px solid var(--line);
+  border-top-width: 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+.tool-group:nth-child(3n + 1) {
+  background: var(--soft-yellow);
+}
+.tool-group:nth-child(3n + 2) {
+  background: var(--soft-purple);
+}
+.tool-group:nth-child(3n) {
+  background: var(--soft-blue);
 }
 .tool-group:hover {
-  border-color: var(--muted);
+  border-color: var(--line);
 }
 .tool-group h3 {
-  color: var(--yellow);
+  color: var(--text);
   font-size: 1.0625rem;
 }
 .tool-group > p {
@@ -897,7 +1208,7 @@ html[data-theme='light'] .moon-icon {
   justify-content: space-between;
   gap: 12px;
   padding-block: 10px;
-  border-top: 1px solid var(--line);
+  border-top: 1px dashed color-mix(in srgb, var(--line) 35%, transparent);
   font-size: 0.875rem;
 }
 .tool-group li span {
@@ -906,7 +1217,7 @@ html[data-theme='light'] .moon-icon {
   font-size: 0.875rem;
 }
 
-/* Contact uses the same restrained terminal surface as the rest of the site. */
+/* Contact is a bright postcard with the same chunky border as the project cards. */
 .contact-section {
   padding-bottom: 76px;
 }
@@ -915,8 +1226,11 @@ html[data-theme='light'] .moon-icon {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
   gap: 55px;
   align-items: center;
-  border-block: 1px solid var(--line);
-  padding-block: 45px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 36px;
+  background: var(--soft-yellow);
+  box-shadow: 8px 8px 0 var(--shadow);
 }
 .contact-box h2 {
   font-size: 1.75rem;
@@ -939,8 +1253,8 @@ html[data-theme='light'] .moon-icon {
   min-width: 0;
 }
 .contact-open {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--button);
+  color: var(--button-ink);
 }
 .contact-email {
   display: inline-block;
@@ -996,22 +1310,26 @@ html[data-theme='light'] .moon-icon {
   width: min(700px, calc(100% - 40px));
   max-height: 85dvh;
   overflow-y: auto;
-  background: var(--bg);
+  background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--muted);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--shadow);
   padding: 30px;
 }
 .project-dialog::backdrop,
 .contact-dialog::backdrop {
-  background: #000b;
+  background: #14191db8;
 }
 .dialog-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
+  padding: 10px;
+  border: 2px solid var(--line);
+  border-radius: 7px;
+  background: var(--soft-purple);
   margin-bottom: 24px;
 }
 .dialog-top .eyebrow {
@@ -1023,7 +1341,7 @@ html[data-theme='light'] .moon-icon {
   font-size: 1.5rem;
 }
 .project-dialog h2 {
-  color: var(--accent);
+  color: var(--text);
   font-size: 1.75rem;
   margin-block: 10px 20px;
 }
@@ -1050,7 +1368,7 @@ html[data-theme='light'] .moon-icon {
   margin-top: 24px;
 }
 
-/* The contact form shares the terminal palette and native modal behavior. */
+/* The contact form shares the retro palette and native modal behavior. */
 .contact-dialog {
   width: min(760px, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
@@ -1092,9 +1410,9 @@ html[data-theme='light'] .moon-icon {
   min-width: 0;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
@@ -1151,9 +1469,11 @@ html[data-theme='light'] .moon-icon {
 .contact-cancel {
   min-height: 44px;
   padding: 10px 18px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  border-radius: 7px;
   color: var(--text);
-  background: transparent;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--shadow);
 }
 .contact-submit:disabled {
   opacity: 0.6;
@@ -1217,7 +1537,7 @@ html[data-theme='light'] .moon-icon {
     left: 0;
     right: 0;
     padding: 12px var(--page-gutter) 16px;
-    background: var(--panel);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--line);
     margin: 0;
   }
@@ -1261,10 +1581,11 @@ html[data-theme='light'] .moon-icon {
     max-width: 620px;
   }
   .hero h1 {
-    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    font-size: clamp(2.75rem, 7vw, 4rem);
   }
   .hero-art {
-    max-width: 520px;
+    --os-logo-font-size: 6px;
+    max-width: 320px;
     justify-self: center;
   }
   .hero-actions {
@@ -1321,7 +1642,7 @@ html[data-theme='light'] .moon-icon {
     padding-block: 28px;
   }
   .hero h1 {
-    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
+    font-size: clamp(2rem, 9.2vw, 3rem);
     letter-spacing: -0.05em;
   }
   .hero-description {
@@ -1341,11 +1662,43 @@ html[data-theme='light'] .moon-icon {
     font-size: 0.75rem;
   }
   .hero-art {
-    max-width: 240px;
+    --os-logo-font-size: 5px;
+    grid-row: 1;
+    max-width: 232px;
   }
-  .hero-art .wordmark-next {
-    min-height: 72px;
-    padding-block: 12px;
+  .hero-art::after {
+    height: 12px;
+  }
+  .computer-monitor {
+    border-radius: 11px;
+  }
+  .computer-controls {
+    height: 23px;
+    padding-top: 3px;
+  }
+  .computer-vents {
+    height: 10px;
+  }
+  .computer-badge {
+    width: 8px;
+    height: 8px;
+  }
+  .computer-power b {
+    width: 14px;
+    height: 8px;
+  }
+  .computer-stand {
+    height: 14px;
+  }
+  .computer-foot {
+    height: 8px;
+    margin-bottom: 5px;
+  }
+  .computer-keyboard {
+    height: 36px;
+    padding-block: 3px;
+    gap: 2px;
+    border-bottom-width: 4px;
   }
   .shell-command {
     font-size: 0.8125rem;
@@ -1367,7 +1720,7 @@ html[data-theme='light'] .moon-icon {
   }
   .section-heading h2,
   .about-copy h2 {
-    font-size: 1.375rem;
+    font-size: 1.75rem;
   }
   .section-intro {
     font-size: 0.875rem;
@@ -1381,7 +1734,7 @@ html[data-theme='light'] .moon-icon {
     margin-bottom: 16px;
   }
   .filter {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     text-align: left;
   }
   .projects-grid,
@@ -1411,7 +1764,7 @@ html[data-theme='light'] .moon-icon {
     font-size: 1.125rem;
   }
   .project-content {
-    padding: 14px 16px 10px;
+    padding: 12px 14px;
   }
   .project-content :is(.project-type, .tags) {
     display: none;
@@ -1426,7 +1779,7 @@ html[data-theme='light'] .moon-icon {
   }
   .project-open {
     margin-top: 12px;
-    padding-top: 0;
+    padding: 6px 10px;
   }
   .tool-group > p,
   .about-copy > p:not(.shell-command),
@@ -1480,7 +1833,7 @@ html[data-theme='light'] .moon-icon {
     padding-bottom: 40px;
   }
   .contact-box {
-    padding-block: 34px;
+    padding: 24px 20px;
     gap: 24px;
   }
   .contact-box h2 {
@@ -1515,7 +1868,7 @@ html[data-theme='light'] .moon-icon {
     gap: 10px;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    background: var(--bg);
+    background: var(--soft-purple);
   }
   .project-dialog .dialog-top .eyebrow {
     font-size: 0.75rem;

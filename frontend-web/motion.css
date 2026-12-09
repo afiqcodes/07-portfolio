@@ -1,37 +1,24 @@
-/* Small, optional movements layered over the existing terminal theme. */
+/* Small, optional movements for the retro buttons, cards, and ASCII logos. */
 :root {
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Fixed-size ASCII names rotate without moving the surrounding content. */
-.wordmark-next {
+/* A shared logo frame prevents layout shifts as operating systems rotate. */
+.os-logo-next {
   display: block;
   width: 100%;
-  min-height: 100px;
-  padding: 24px 0;
+  padding: 16px 0;
   background: transparent;
   color: var(--accent);
   cursor: pointer;
   touch-action: pan-y pinch-zoom;
 }
-.wordmark-next:disabled {
+.os-logo-next:disabled {
   cursor: default;
 }
-.wordmark-next:focus-visible {
+.os-logo-next:focus-visible {
   outline: 1px dashed var(--accent);
   outline-offset: 8px;
-}
-html[data-motion='on'] .os-wordmark {
-  transition: color 300ms ease;
-}
-.hero-art[data-os='ubuntu'] .os-wordmark {
-  color: var(--yellow);
-}
-.hero-art[data-os='kali'] .os-wordmark {
-  color: var(--purple);
-}
-.hero-art[data-os='windows'] .os-wordmark {
-  color: var(--blue);
 }
 .motion-toggle {
   min-height: 44px;
@@ -99,16 +86,21 @@ html[data-motion='on'] .contact-box:hover {
 
 @media (hover: hover) and (pointer: fine) {
   html[data-motion='on'] :is(.button, .gallery-scroll-button):not(:disabled):hover {
-    translate: 0 -3px;
-    box-shadow: 0 6px 0 -3px color-mix(in srgb, var(--accent) 30%, transparent);
+    translate: -1px -2px;
+    box-shadow: 5px 6px 0 var(--shadow);
   }
   html[data-motion='on'] :is(.project-card, .tool-group):hover {
-    border-color: var(--accent);
-    box-shadow: inset 0 3px var(--accent);
+    border-color: var(--line);
+    box-shadow: 5px 5px 0 var(--shadow);
   }
   html[data-motion='on'] .project-card:hover .project-art > img {
     transform: scale(1.035);
   }
+}
+
+html[data-motion='on'] :is(.button, .icon-button, .gallery-scroll-button, .filter):not(:disabled):active {
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--shadow);
 }
 
 html[data-motion='off'] {

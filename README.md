@@ -1,9 +1,11 @@
 # Afiq — Personal Portfolio
 
-A responsive, terminal-themed portfolio about web development, networking, Linux, and containers.
+A responsive, playful retro portfolio about web development, networking, Linux, and containers.
 Built with HTML5, CSS3, and vanilla JavaScript. The welcome hero pairs a short introduction with
-rotating operating-system ASCII wordmarks on the right. Charcoal surfaces, monospace typography,
-colored shell prompts, and the original project artwork carry through every section.
+rotating operating-system ASCII logos inside an illustrated beige CRT computer. The reference-inspired
+palette combines pale blue-gray, acid yellow, white cards, black borders, and red buttons. Small lilac
+hardware details, offset shadows, serif headings, and monospace labels complete the retro design.
+The original project artwork carries through the gallery.
 
 The frontend uses no frameworks, external fonts, or build step. A small Node.js server serves the
 portfolio and sends contact messages using Express and Nodemailer with Gmail SMTP.
@@ -85,19 +87,25 @@ Tests use an injected mail transport and never send real email.
 - `frontend-web/script.js`: navigation, theme, gallery, dialog, and contact behaviour, grouped into
   scoped initialization functions.
 - `frontend-web/motion.js` and `motion.css`: optional section reveals, hover and dialog transitions,
-  and a page-reading indicator. The hero cycles through Omarchy, Ubuntu, Kali, PuppyOS, and Windows
-  ASCII wordmarks every four seconds, with a short fade. Click, tap, Enter, or Space switches to the
-  next name immediately. Rotation pauses while
-  hovering, using keyboard focus, viewing another tab, or scrolling the hero out of view. All names
-  share an 81-column, 10-row canvas to prevent layout shifts. The footer's saved Motion preference
-  and device reduced-motion settings stop automatic rotation; manual switching remains available.
-  Without JavaScript, the original Omarchy wordmark stays visible.
-- `frontend-web/style.css`: the complete terminal theme, colors, monospace typography, responsive
-  layouts, and dark/light variants. Dark is the default; a new `portfolio-terminal-theme` storage
-  key keeps preferences independent from earlier designs.
-- The hero embeds the official Omarchy
-  [ASCII wordmark](https://github.com/omacom/omarchy/blob/quattro/logo.txt) as text in `index.html`.
-  Preserve its spaces and line breaks. The other names use a small block-letter font in `motion.js`.
+  and a page-reading indicator. The hero cycles through Omarchy, Ubuntu, Kali Linux, Puppy Linux,
+  and Windows ASCII logos every four seconds, with a short fade. Click, tap, Enter, or Space switches
+  to the next logo immediately. Rotation pauses while hovering, using keyboard focus, viewing
+  another tab, or scrolling the hero out of view. All logos share a 40-column, 24-row responsive
+  frame to prevent layout shifts. The footer's saved Motion preference and device reduced-motion
+  settings stop automatic rotation; manual switching remains available.
+  Phone logos are 120 pixels tall; tablet and desktop logos use larger text.
+  Without JavaScript, the Omarchy ASCII logo stays visible.
+- `frontend-web/style.css`: the retro palette, serif display headings, system body fonts, monospace
+  details, responsive layouts, and light/dark variants. Light is the default; the
+  `portfolio-retro-theme` storage key keeps preferences independent from earlier designs.
+- `frontend-web/os-logos.js`: plain ASCII renditions of the Omarchy symbol, Ubuntu Circle of
+  Friends, Kali dragon, Puppy Linux dog, and Windows panes. Preserve the spaces in each line.
+  The original SVGs in `frontend-web/assets/os-logos/` are retained as references, with source
+  credits in that directory's `README.md`; the hero renders text without image requests.
+- The hero computer is built with HTML and CSS: a beveled monitor, curved pale screen, speaker
+  grille, power light, stand, and keyboard. Its hardware is decorative; the screen remains a real
+  button with live ASCII text and keyboard/touch controls. Screen reflections and scanlines are
+  static, and the complete computer scales down for phones.
 - Project cards use the existing `flow_card.png`, `api_card.png`, `hugegraph_card.png`, and
   `gibble_card.png` assets. The Hybrid AOMDV-PWRR Protocol card uses `fyp.png`, fitted without
   cropping the presentation slide. The portfolio and homelab cards retain their original CSS
@@ -105,7 +113,7 @@ Tests use an injected mail transport and never send real email.
 - `frontend-web/assets/myself-02.jpeg`: the photo used in the About section.
 
 The active stylesheets are `style.css` and `motion.css`. The origami, professional, and Persona
-stylesheets and unused avatar assets are retained for reference and are not loaded by the terminal
+stylesheets and unused avatar assets are retained for reference and are not loaded by the retro
 theme.
 
 - `frontend-web/favicon.svg`: browser icon.
@@ -154,15 +162,18 @@ portfolio still require no npm installation or frontend build.
 ## Features
 
 - A “Welcome to my portfolio” hero with an introduction and project links on the left, and the
-  rotating operating-system ASCII wordmarks on the right. On smaller screens, the wordmark scales to
-  the available width and stacks below the introduction.
-- One terminal theme across navigation, projects, About, toolkit, contact, footer, and dialogs.
+  rotating operating-system ASCII logos in a retro computer on the right. Phones show the computer
+  above the welcome text; tablets stack it below the introduction. All five logos share consistent
+  dimensions.
+- One retro theme across navigation, projects, About, toolkit, contact, footer, and dialogs, with
+  pastel panels, status badges, rounded corners, and buttons that press down when motion is on.
 - Original project images and illustrations, shell-command section labels, and a personal portrait
   presented as an image file in the About section.
 
 - Responsive navigation with keyboard support, 44-pixel tap targets, and an Escape-to-close menu on
   phones and tablets up to 850 pixels wide.
-- Dark/light terminal theme selection, saved locally when browser storage is available.
+- Light/dark retro theme selection, saved locally when browser storage is available. The mobile
+  browser's toolbar follows the black navigation header in both modes.
 - A horizontally scrolling project gallery with responsive card widths, touch swiping, Previous/Next
   controls, and Left/Right/Home/End keyboard navigation when the gallery is focused. Filters reset
   the gallery to its first matching card. At 600 pixels and below, projects stack vertically for

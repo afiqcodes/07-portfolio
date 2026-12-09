@@ -47,14 +47,16 @@
   function initTheme() {
     const themeButton = document.querySelector('.theme-toggle');
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    const storageKey = 'portfolio-terminal-theme';
+    const storageKey = 'portfolio-retro-theme';
 
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
       const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
       themeButton.setAttribute('aria-label', label);
       themeButton.title = label;
-      themeColor.content = theme === 'dark' ? '#202020' : '#f3f2ed';
+      themeColor.content = getComputedStyle(document.documentElement)
+        .getPropertyValue('--header-bg')
+        .trim();
     }
 
     let theme = document.documentElement.dataset.theme;
