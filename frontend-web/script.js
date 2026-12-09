@@ -39,7 +39,7 @@
         menuButton.focus();
       }
     });
-    window.matchMedia('(min-width: 601px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 851px)').addEventListener('change', (event) => {
       if (event.matches) setMenu(false);
     });
   }
@@ -83,12 +83,22 @@
     const navigation = gallery.closest('section').querySelector('.gallery-navigation');
     const scrollButtons = navigation.querySelectorAll('[data-gallery-scroll]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const scrollBehavior = () => (reducedMotion.matches ? 'instant' : 'smooth');
+    const scrollBehavior = () =>
+      reducedMotion.matches || document.documentElement.dataset.motion === 'off'
+        ? 'instant'
+        : 'smooth';
+
+    window.addEventListener('portfolio:motionchange', () => {
+      if (scrollBehavior() === 'instant') {
+        gallery.scrollTo({ left: gallery.scrollLeft, behavior: 'instant' });
+      }
+    });
 
     function updateNavigation() {
       // Allow two pixels of rounding for responsive card widths.
       const maximumScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
       navigation.hidden = maximumScroll <= 2;
+      navigation.closest('.gallery-footer').hidden = maximumScroll <= 2;
       gallery.tabIndex = maximumScroll > 2 ? 0 : -1;
       scrollButtons.forEach((button) => {
         button.disabled =

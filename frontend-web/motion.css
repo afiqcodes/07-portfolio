@@ -1,0 +1,155 @@
+/* Small, optional movements layered over the existing terminal theme. */
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fixed-size ASCII names rotate without moving the surrounding content. */
+.wordmark-next {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 24px 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+}
+.wordmark-next:disabled {
+  cursor: default;
+}
+.wordmark-next:focus-visible {
+  outline: 1px dashed var(--accent);
+  outline-offset: 8px;
+}
+html[data-motion='on'] .os-wordmark {
+  transition: color 300ms ease;
+}
+.hero-art[data-os='ubuntu'] .os-wordmark {
+  color: var(--yellow);
+}
+.hero-art[data-os='kali'] .os-wordmark {
+  color: var(--purple);
+}
+.hero-art[data-os='windows'] .os-wordmark {
+  color: var(--blue);
+}
+.motion-toggle {
+  min-height: 44px;
+  padding: 6px 4px;
+  background: transparent;
+  color: var(--blue);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.motion-toggle:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+/* The indicator follows the page rather than running on a timer. */
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+html[data-motion='on'] body,
+html[data-motion='on'] :is(.site-header, .project-card, .tool-group, .contact-box) {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 300ms ease;
+}
+html[data-motion='on'] :is(.button, .icon-button, .gallery-scroll-button, .filter, .text-link) {
+  transition:
+    translate 220ms var(--motion-ease),
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease;
+}
+html[data-motion='on'] .menu-button span {
+  transition: transform 220ms var(--motion-ease);
+}
+html[data-motion='on'] .project-art > img {
+  transition: transform 650ms var(--motion-ease);
+}
+html[data-motion='on'] .nav a {
+  transition: color 180ms ease;
+}
+html[data-motion='on'] .nav.open {
+  animation: menu-enter 220ms var(--motion-ease);
+}
+html[data-motion='on'] dialog[open] {
+  animation: dialog-enter 260ms var(--motion-ease);
+}
+html[data-motion='on'] dialog[open]::backdrop {
+  animation: backdrop-enter 220ms ease;
+}
+html[data-motion='on'] .contact-box:hover {
+  border-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion='on'] :is(.button, .gallery-scroll-button):not(:disabled):hover {
+    translate: 0 -3px;
+    box-shadow: 0 6px 0 -3px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  html[data-motion='on'] :is(.project-card, .tool-group):hover {
+    border-color: var(--accent);
+    box-shadow: inset 0 3px var(--accent);
+  }
+  html[data-motion='on'] .project-card:hover .project-art > img {
+    transform: scale(1.035);
+  }
+}
+
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+
+@keyframes dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html :is(*, *::before, *::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

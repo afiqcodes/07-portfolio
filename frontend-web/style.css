@@ -16,6 +16,7 @@
   --status-development: var(--yellow);
   --status-completed: var(--accent);
   --status-review: var(--purple);
+  --page-gutter: clamp(20px, 4vw, 48px);
   --mono:
     'JetBrainsMono Nerd Font', 'JetBrains Mono', 'Cascadia Code', 'DejaVu Sans Mono',
     'Liberation Mono', monospace;
@@ -107,8 +108,24 @@ input {
   outline-offset: 5px;
 }
 .container {
-  width: min(1120px, calc(100% - 96px));
+  width: min(1120px, calc(100% - 2 * var(--page-gutter)));
   margin-inline: auto;
+}
+main,
+main section,
+.hero-copy,
+.about-copy,
+.section-heading > div,
+.contact-box > div {
+  min-width: 0;
+}
+.project-content,
+.tool-group,
+.about-copy,
+.contact-box,
+.project-dialog,
+.contact-dialog {
+  overflow-wrap: anywhere;
 }
 .accent,
 .prompt-user {
@@ -187,8 +204,8 @@ input {
 .icon-button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
@@ -255,35 +272,22 @@ html[data-theme='light'] .moon-icon {
 }
 .hero-art {
   width: 100%;
-  max-width: 400px;
+  max-width: 460px;
   min-width: 0;
   justify-self: end;
   container-type: inline-size;
 }
-.hero-art pre {
+.hero-art .os-wordmark {
+  display: block;
   width: max-content;
   margin: 0 auto;
   font-family: var(--mono);
+  font-size: 1.95cqw;
   font-weight: 400;
+  line-height: 1.15;
   letter-spacing: 0;
   white-space: pre;
-}
-.omarchy-icon {
   color: var(--accent);
-  font-size: 2.94cqw;
-  line-height: 1.05;
-}
-.hero-art .omarchy-wordmark {
-  margin-top: 24px;
-  color: var(--accent);
-  font-size: 2cqw;
-  line-height: 1.15;
-}
-.hero-art figcaption {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-align: center;
 }
 .shell-command {
   font-size: 0.9375rem;
@@ -313,6 +317,9 @@ html[data-theme='light'] .moon-icon {
   filter: brightness(1.08);
 }
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--blue);
   font-size: 0.875rem;
   text-decoration: underline;
@@ -980,7 +987,13 @@ html[data-theme='light'] .moon-icon {
   font-size: 0.8125rem;
 }
 .site-footer .text-link {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
 /* Project notes use one accessible native dialog. */
@@ -1163,9 +1176,6 @@ html[data-theme='light'] .moon-icon {
 }
 
 @media (max-width: 1100px) {
-  .container {
-    width: calc(100% - 64px);
-  }
   .hero {
     gap: 45px;
   }
@@ -1195,18 +1205,62 @@ html[data-theme='light'] .moon-icon {
 }
 
 @media (max-width: 850px) {
+  html {
+    scroll-padding-top: 88px;
+  }
   .header-inner {
-    gap: 15px;
+    gap: 12px;
+    min-height: 68px;
+    justify-content: space-between;
+  }
+  .header-controls {
+    margin-left: auto;
   }
   .nav {
-    gap: 12px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px var(--page-gutter) 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+  }
+  .nav.open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
   }
   .nav a {
-    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
+    font-size: 0.9375rem;
+  }
+  .menu-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .menu-button span {
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: currentColor;
+  }
+  .menu-button[aria-expanded='true'] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .menu-button[aria-expanded='true'] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
   }
   .hero {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 32px;
     padding-block: 64px;
   }
   .hero-copy {
@@ -1216,7 +1270,7 @@ html[data-theme='light'] .moon-icon {
     font-size: clamp(2.5rem, 6vw, 3.75rem);
   }
   .hero-art {
-    max-width: 320px;
+    max-width: 520px;
     justify-self: center;
   }
   .hero-actions {
@@ -1246,7 +1300,7 @@ html[data-theme='light'] .moon-icon {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   }
   .about-caption > span {
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
   .contact-box {
     grid-template-columns: 1fr;
@@ -1262,68 +1316,24 @@ html[data-theme='light'] .moon-icon {
   html {
     scroll-padding-top: 86px;
   }
-  .container {
-    width: calc(100% - 40px);
-  }
-  .header-inner {
-    min-height: 66px;
-    justify-content: space-between;
-  }
-  .header-controls {
-    margin-left: auto;
-  }
   .logo {
-    font-size: 0.8125rem;
-  }
-  .nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    padding: 14px 20px 20px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
-    margin: 0;
-  }
-  .nav.open {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-  }
-  .nav a {
     font-size: 0.875rem;
-    padding-block: 8px;
-  }
-  .menu-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-  }
-  .menu-button span {
-    display: block;
-    width: 16px;
-    height: 1px;
-    background: currentColor;
-  }
-  .menu-button[aria-expanded='true'] span:first-child {
-    transform: translateY(3.5px) rotate(45deg);
-  }
-  .menu-button[aria-expanded='true'] span:last-child {
-    transform: translateY(-3.5px) rotate(-45deg);
-  }
-  .icon-button {
-    width: 40px;
-    height: 40px;
   }
   .hero {
-    gap: 40px;
-    padding-block: 48px;
+    gap: 28px;
+    padding-block: 40px;
   }
   .hero h1 {
-    font-size: clamp(2rem, 8.5vw, 3rem);
+    font-size: clamp(1.75rem, 7.8vw, 3rem);
+    letter-spacing: -0.05em;
+  }
+  .hero-description {
+    margin-top: 20px;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    gap: 8px 20px;
+    margin-top: 24px;
   }
   .hero-eyebrow {
     margin-bottom: 16px;
@@ -1331,11 +1341,8 @@ html[data-theme='light'] .moon-icon {
   .shell-command {
     font-size: 0.8125rem;
   }
-  .hero-art {
-    max-width: 280px;
-  }
   .interest-items {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     gap: 8px 16px;
   }
   .section,
@@ -1347,20 +1354,51 @@ html[data-theme='light'] .moon-icon {
     font-size: 1.375rem;
   }
   .section-intro {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
   .project-filters {
     gap: 2px 10px;
   }
   .filter {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
+    text-align: left;
   }
   .projects-grid,
   .toolkit-grid {
-    grid-auto-columns: 100%;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+    padding: 0;
+    margin: 0;
+    scroll-snap-type: none;
+  }
+  .project-art {
+    height: auto;
+    aspect-ratio: 1.5;
   }
   .project-content {
     padding: 20px;
+  }
+  .project-content > p:not(.project-type),
+  .tool-group > p,
+  .about-copy > p:not(.shell-command),
+  .contact-box > div > p:not(.shell-command) {
+    font-size: 1rem;
+  }
+  .project-type,
+  .tags li,
+  .project-open,
+  .tool-group li,
+  .tool-group li span {
+    font-size: 0.875rem;
+  }
+  .tool-group {
+    padding: 20px;
+  }
+  .tool-group li {
+    flex-wrap: wrap;
+    gap: 4px 12px;
   }
   .gallery-footer {
     flex-direction: column;
@@ -1369,24 +1407,22 @@ html[data-theme='light'] .moon-icon {
   }
   .gallery-hint,
   .project-note {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
   .about-layout {
     grid-template-columns: 1fr;
     gap: 30px;
   }
   .about-visual {
-    width: min(100%, 330px);
+    width: min(100%, 420px);
+    justify-self: center;
     margin-top: 0;
   }
   .about-caption > span {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
   .about-copy {
     grid-row: 1;
-  }
-  .about-copy > p:not(.shell-command) {
-    font-size: 0.875rem;
   }
   .contact-section {
     padding-bottom: 40px;
@@ -1398,8 +1434,9 @@ html[data-theme='light'] .moon-icon {
   .contact-box h2 {
     font-size: 1.5rem;
   }
-  .contact-box > div > p:not(.shell-command) {
-    font-size: 0.875rem;
+  .contact-open {
+    width: 100%;
+    min-height: 48px;
   }
   .site-footer {
     align-items: flex-start;
@@ -1407,10 +1444,11 @@ html[data-theme='light'] .moon-icon {
   .site-footer > p {
     order: 3;
     width: 100%;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
-  .site-footer > .text-link {
-    margin-left: auto;
+  .footer-actions {
+    width: 100%;
+    justify-content: space-between;
   }
   .project-dialog {
     padding: 20px;
@@ -1419,7 +1457,14 @@ html[data-theme='light'] .moon-icon {
     font-size: 1.5rem;
   }
   #dialog-description p {
-    font-size: 0.875rem;
+    font-size: 1rem;
+  }
+  .contact-form-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-form-actions button {
+    min-height: 48px;
   }
 }
 

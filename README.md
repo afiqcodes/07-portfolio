@@ -2,7 +2,7 @@
 
 A responsive, terminal-themed portfolio about web development, networking, Linux, and containers.
 Built with HTML5, CSS3, and vanilla JavaScript. The welcome hero pairs a short introduction with
-Omarchy’s official ASCII icon and wordmark on the right. Charcoal surfaces, monospace typography,
+rotating operating-system ASCII wordmarks on the right. Charcoal surfaces, monospace typography,
 colored shell prompts, and the original project artwork carry through every section.
 
 The frontend uses no frameworks, external fonts, or build step. A small Node.js server serves the
@@ -84,22 +84,29 @@ Tests use an injected mail transport and never send real email.
 - `frontend-web/projects.js`: expanded project descriptions, technologies, and notes.
 - `frontend-web/script.js`: navigation, theme, gallery, dialog, and contact behaviour, grouped into
   scoped initialization functions.
+- `frontend-web/motion.js` and `motion.css`: optional section reveals, hover and dialog transitions,
+  and a page-reading indicator. The hero cycles through Omarchy, Ubuntu, Kali, PuppyOS, and Windows
+  ASCII wordmarks every four seconds, with a short fade. Click, tap, Enter, or Space switches to the
+  next name immediately. Rotation pauses while
+  hovering, using keyboard focus, viewing another tab, or scrolling the hero out of view. All names
+  share an 81-column, 10-row canvas to prevent layout shifts. The footer's saved Motion preference
+  and device reduced-motion settings stop automatic rotation; manual switching remains available.
+  Without JavaScript, the original Omarchy wordmark stays visible.
 - `frontend-web/style.css`: the complete terminal theme, colors, monospace typography, responsive
   layouts, and dark/light variants. Dark is the default; a new `portfolio-terminal-theme` storage
   key keeps preferences independent from earlier designs.
 - The hero embeds the official Omarchy
-  [ASCII icon](https://github.com/omacom/omarchy/blob/quattro/icon.txt) and
-  [wordmark](https://github.com/omacom/omarchy/blob/quattro/logo.txt) as text in `index.html`.
-  Preserve their spaces and line breaks. The artwork caption highlights Omarchy as my current daily
-  driver.
+  [ASCII wordmark](https://github.com/omacom/omarchy/blob/quattro/logo.txt) as text in `index.html`.
+  Preserve its spaces and line breaks. The other names use a small block-letter font in `motion.js`.
 - Project cards use the existing `flow_card.png`, `api_card.png`, `hugegraph_card.png`, and
   `gibble_card.png` assets. The Hybrid AOMDV-PWRR Protocol card uses `fyp.png`, fitted without
   cropping the presentation slide. The portfolio and homelab cards retain their original CSS
   illustrations. Artwork markup lives in `index.html` and its styles live in `style.css`.
 - `frontend-web/assets/myself-02.jpeg`: the photo used in the About section.
 
-The only active stylesheet is `style.css`. The origami, professional, and Persona stylesheets and
-unused avatar assets are retained for reference and are not loaded by the terminal theme.
+The active stylesheets are `style.css` and `motion.css`. The origami, professional, and Persona
+stylesheets and unused avatar assets are retained for reference and are not loaded by the terminal
+theme.
 
 - `frontend-web/favicon.svg`: browser icon.
 
@@ -147,20 +154,23 @@ portfolio still require no npm installation or frontend build.
 ## Features
 
 - A “Welcome to my portfolio” hero with an introduction and project links on the left, and the
-  official Omarchy ASCII icon and wordmark on the right. On smaller screens, the artwork stacks
-  below the introduction without horizontal overflow.
+  rotating operating-system ASCII wordmarks on the right. On smaller screens, the wordmark scales to
+  the available width and stacks below the introduction.
 - One terminal theme across navigation, projects, About, toolkit, contact, footer, and dialogs.
-- Original images and illustrations for all seven projects, shell-command section labels, and a
-  personal portrait presented as an image file in the About section.
+- Original project images and illustrations, shell-command section labels, and a personal portrait
+  presented as an image file in the About section.
 
-- Responsive navigation with keyboard support and an Escape-to-close menu.
+- Responsive navigation with keyboard support, 44-pixel tap targets, and an Escape-to-close menu on
+  phones and tablets up to 850 pixels wide.
 - Dark/light terminal theme selection, saved locally when browser storage is available.
 - A horizontally scrolling project gallery with responsive card widths, touch swiping, Previous/Next
   controls, and Left/Right/Home/End keyboard navigation when the gallery is focused. Filters reset
-  the gallery to its first matching card; navigation controls hide when all matches fit.
+  the gallery to its first matching card. At 600 pixels and below, projects stack vertically for
+  natural page scrolling; unused gallery hints and navigation controls hide automatically.
 - A matching toolkit gallery for Programming Languages, Languages, Systems, Operating Systems, and
-  Frameworks, with touch swiping, Previous/Next controls, and the same keyboard navigation as
-  Projects.
+  Frameworks, with the same desktop controls and vertical phone layout as Projects.
+- Fluid page gutters, readable phone typography, wrapping tool labels, responsive project images,
+  and single-column phone contact forms.
 - Accessible project filters and native modal project details with keyboard focus management.
 - A contact modal with server-side Gmail delivery, validation, submission limits, and accessible
   feedback; optional direct-email, social, project, and résumé links.

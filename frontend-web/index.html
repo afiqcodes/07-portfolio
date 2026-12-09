@@ -49,6 +49,10 @@
       rel="stylesheet"
       href="style.css"
     />
+    <link
+      rel="stylesheet"
+      href="motion.css"
+    />
     <!-- Load public configuration and project content before the interactions. -->
     <script
       src="profile.js"
@@ -60,6 +64,10 @@
     ></script>
     <script
       src="script.js"
+      defer
+    ></script>
+    <script
+      src="motion.js"
       defer
     ></script>
     <script type="application/ld+json">
@@ -170,43 +178,16 @@
         </div>
         <figure
           class="hero-art"
-          aria-labelledby="omarchy-caption"
+          aria-label="Operating system ASCII wordmarks"
         >
-          <!-- prettier-ignore -->
-          <pre
-            class="omarchy-icon"
-            aria-hidden="true"
-          >██████████████████████████████████████████████████████
-██████████████████████████████████████████████████████
-████                     ████                     ████
-████                     ████                     ████
-████    █████████████████████         ████████    ████
-████    █████████████████████         ████████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████████████                              ████    ████
-████████████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ████                              ████    ████
-████    ██████████████████████████████████████    ████
-████    ██████████████████████████████████████    ████
-████                     ████                     ████
-████                     ████                     ████
-█████████████████████████████     ████████████████████
-█████████████████████████████     ████████████████████</pre>
-          <!-- prettier-ignore -->
-          <pre
-            class="omarchy-wordmark"
-            aria-hidden="true"
-          >                 ▄▄▄
+          <button
+            class="wordmark-next"
+            type="button"
+            aria-label="Omarchy ASCII wordmark"
+            disabled
+          >
+            <!-- prettier-ignore -->
+            <span class="os-wordmark" aria-hidden="true">                 ▄▄▄
  ▄█████▄    ▄███████████▄    ▄███████   ▄███████   ▄███████   ▄█   █▄    ▄█   █▄
 ███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
 ███   ███  ███   ███   ███  ███   ███  ███   ███  ███   █▀   ███   ███  ███   ███
@@ -215,8 +196,8 @@
 ███   ███  ███   ███   ███  ███   ███ ██████████  ███   █▄   ███   ███  ▄██   ███
 ███   ███  ███   ███   ███  ███   ███  ███   ███  ███   ███  ███   ███  ███   ███
  ▀█████▀    ▀█   ███   █▀   ███   █▀   ███   ███  ███████▀   ███   █▀    ▀█████▀
-                                       ███   █▀</pre>
-          <figcaption id="omarchy-caption">Omarchy · my current daily driver</figcaption>
+                                       ███   █▀</span>
+          </button>
         </figure>
       </section>
       <div class="interest-strip">
@@ -901,11 +882,21 @@
         ><span class="prompt-user">afiq@omarchy</span><span class="logo-path">:~</span></a
       >
       <p>© <span id="year">2026</span> Afiq.</p>
-      <a
-        class="text-link"
-        href="#home"
-        >Back to top</a
-      >
+      <div class="footer-actions">
+        <button
+          class="motion-toggle"
+          type="button"
+          aria-pressed="true"
+          hidden
+        >
+          Motion on
+        </button>
+        <a
+          class="text-link"
+          href="#home"
+          >Back to top</a
+        >
+      </div>
     </footer>
     <dialog
       class="contact-dialog"
