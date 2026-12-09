@@ -79,7 +79,7 @@ Tests use an injected mail transport and never send real email.
   links. Empty values remain hidden. Web links should use full HTTPS URLs. For a résumé, place your
   PDF in `frontend-web` and set `resume` to its filename. Configuration is public; never include
   secrets.
-- `frontend-web/index.html`: introduction, about text, skills, project summaries, title, search
+- `frontend-web/index.html`: introduction, about text, skills, project cards, title, search
   description, social sharing text, and Person structured data.
 - `frontend-web/projects.js`: expanded project descriptions, technologies, and notes.
 - `frontend-web/script.js`: navigation, theme, gallery, dialog, and contact behaviour, grouped into
@@ -171,6 +171,9 @@ portfolio still require no npm installation or frontend build.
   Frameworks, with the same desktop controls and vertical phone layout as Projects.
 - Fluid page gutters, readable phone typography, wrapping tool labels, responsive project images,
   and single-column phone contact forms.
+- Compact phone introductions and project cards with shorter artwork frames, status, title, and a
+  View details button. Card descriptions live in the project modals on every screen; project types
+  and technology tags stay on desktop cards and in the modals, keeping phone browsing concise.
 - Accessible project filters and native modal project details with keyboard focus management.
 - A contact modal with server-side Gmail delivery, validation, submission limits, and accessible
   feedback; optional direct-email, social, project, and résumé links.

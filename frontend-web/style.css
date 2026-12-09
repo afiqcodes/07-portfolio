@@ -693,12 +693,6 @@ html[data-theme='light'] .moon-icon {
   font-size: 1.125rem;
   margin-top: 11px;
 }
-.project-content > p:not(.project-type) {
-  color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.85;
-  margin-top: 14px;
-}
 .tags {
   list-style: none;
   display: flex;
@@ -1314,50 +1308,77 @@ html[data-theme='light'] .moon-icon {
 
 @media (max-width: 600px) {
   html {
-    scroll-padding-top: 86px;
+    scroll-padding-top: 76px;
+  }
+  .header-inner {
+    min-height: 60px;
   }
   .logo {
     font-size: 0.875rem;
   }
   .hero {
-    gap: 28px;
-    padding-block: 40px;
+    gap: 16px;
+    padding-block: 28px;
   }
   .hero h1 {
-    font-size: clamp(1.75rem, 7.8vw, 3rem);
+    font-size: clamp(1.75rem, 7.5vw, 2.25rem);
     letter-spacing: -0.05em;
   }
   .hero-description {
-    margin-top: 20px;
-    line-height: 1.75;
+    margin-top: 16px;
+    font-size: 0.875rem;
+    line-height: 1.7;
   }
   .hero-actions {
-    gap: 8px 20px;
-    margin-top: 24px;
+    gap: 8px 16px;
+    margin-top: 20px;
+  }
+  .hero-actions :is(.button, .text-link) {
+    font-size: 0.8125rem;
   }
   .hero-eyebrow {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+  }
+  .hero-art {
+    max-width: 240px;
+  }
+  .hero-art .wordmark-next {
+    min-height: 72px;
+    padding-block: 12px;
   }
   .shell-command {
     font-size: 0.8125rem;
   }
+  .interest-strip > .container {
+    gap: 6px;
+    padding-block: 14px;
+  }
+  .interest-strip p {
+    font-size: 0.75rem;
+  }
   .interest-items {
-    font-size: 0.875rem;
-    gap: 8px 16px;
+    font-size: 0.75rem;
+    gap: 4px 12px;
   }
   .section,
   .about-section {
-    padding-block: 48px;
+    padding-block: 36px;
   }
   .section-heading h2,
   .about-copy h2 {
     font-size: 1.375rem;
   }
   .section-intro {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
+  }
+  .section-heading {
+    gap: 10px;
+    margin-bottom: 20px;
   }
   .project-filters {
-    gap: 2px 10px;
+    gap: 2px 8px;
+    margin-bottom: 16px;
   }
   .filter {
     font-size: 0.875rem;
@@ -1372,21 +1393,46 @@ html[data-theme='light'] .moon-icon {
     padding: 0;
     margin: 0;
     scroll-snap-type: none;
+    gap: 16px;
   }
   .project-art {
     height: auto;
-    aspect-ratio: 1.5;
+    aspect-ratio: 2.2;
+    max-height: 180px;
+  }
+  .art-web .mini-browser {
+    top: 20px;
+    width: 65%;
+  }
+  .art-web .mini-content {
+    padding: 10px 16px;
+  }
+  .art-web .mini-content strong {
+    font-size: 1.125rem;
   }
   .project-content {
-    padding: 20px;
+    padding: 14px 16px 10px;
   }
-  .project-content > p:not(.project-type),
+  .project-content :is(.project-type, .tags) {
+    display: none;
+  }
+  .tags-status {
+    margin-bottom: 6px;
+  }
+  .project-content h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .project-open {
+    margin-top: 12px;
+    padding-top: 0;
+  }
   .tool-group > p,
   .about-copy > p:not(.shell-command),
   .contact-box > div > p:not(.shell-command) {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
-  .project-type,
   .tags li,
   .project-open,
   .tool-group li,
@@ -1394,7 +1440,13 @@ html[data-theme='light'] .moon-icon {
     font-size: 0.875rem;
   }
   .tool-group {
-    padding: 20px;
+    padding: 16px;
+  }
+  .tool-group h3 {
+    font-size: 1rem;
+  }
+  .tool-group ul {
+    margin-top: 14px;
   }
   .tool-group li {
     flex-wrap: wrap;
@@ -1451,13 +1503,31 @@ html[data-theme='light'] .moon-icon {
     justify-content: space-between;
   }
   .project-dialog {
-    padding: 20px;
+    width: calc(100% - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    overscroll-behavior-y: contain;
+  }
+  .project-dialog .dialog-top {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    background: var(--bg);
+  }
+  .project-dialog .dialog-top .eyebrow {
+    font-size: 0.75rem;
+  }
+  .dialog-top .icon-button {
+    flex-shrink: 0;
   }
   .project-dialog h2 {
     font-size: 1.5rem;
   }
   #dialog-description p {
-    font-size: 1rem;
+    font-size: 0.9375rem;
   }
   .contact-form-actions {
     display: grid;

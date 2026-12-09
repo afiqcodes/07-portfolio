@@ -157,11 +157,10 @@
         aria-labelledby="hero-title"
       >
         <div class="hero-copy">
-          <p class="hero-eyebrow">IT student & curious builder</p>
+          <p class="hero-eyebrow">IT student & builder</p>
           <h1 id="hero-title">Welcome to <span>my portfolio</span></h1>
           <p class="hero-description">
-            Hey, I’m Afiq. I build for the web and explore the networks and systems that make it all
-            work.
+            Hey, I’m Afiq. I build for the web and explore networks & systems.
           </p>
           <div class="hero-actions">
             <a
@@ -172,7 +171,7 @@
             <a
               class="text-link"
               href="#about"
-              >A little about me</a
+              >About me</a
             >
           </div>
         </div>
@@ -233,10 +232,7 @@
             </p>
             <h2 id="projects-title">Things I’m building<span class="accent">_</span></h2>
           </div>
-          <p class="section-intro">
-            Small projects. Practical questions.<br />
-            A better understanding with every build.
-          </p>
+          <p class="section-intro">Learning through hands-on projects.</p>
         </div>
         <div
           class="project-filters"
@@ -249,21 +245,21 @@
             data-filter="all"
             aria-pressed="true"
           >
-            All <span data-project-count>7</span></button
+            All <span data-project-count>6</span></button
           ><button
             class="filter"
             type="button"
             data-filter="web"
             aria-pressed="false"
           >
-            Web & containers</button
+            Web</button
           ><button
             class="filter"
             type="button"
             data-filter="systems"
             aria-pressed="false"
           >
-            Networks & systems
+            Systems
           </button>
         </div>
         <p
@@ -271,7 +267,7 @@
           class="sr-only"
           aria-live="polite"
         >
-          Showing all 7 projects.
+          Showing all 6 projects.
         </p>
         <!-- The gallery and its scrolling controls share one project list. -->
         <div class="gallery-shell">
@@ -312,10 +308,6 @@
                 </ul>
                 <p class="project-type">FULL-STACK / PERSONAL WORKSPACE</p>
                 <h3>flow</h3>
-                <p>
-                  A personal workspace bringing tasks, notes, budgets, subscriptions, and a daily
-                  logbook into one place.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -329,8 +321,11 @@
                   class="project-open"
                   type="button"
                   data-project="flow"
+                  aria-label="View details for flow"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -361,10 +356,6 @@
                 </ul>
                 <p class="project-type">WEB APPLICATION / API SANDBOX</p>
                 <h3>TM API Marketplace</h3>
-                <p>
-                  An API marketplace prototype with member accounts, a browsable catalog, mock API
-                  sandboxes, and demo plans.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -378,8 +369,11 @@
                   class="project-open"
                   type="button"
                   data-project="marketplace"
+                  aria-label="View details for TM API Marketplace"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -410,10 +404,6 @@
                 </ul>
                 <p class="project-type">DATA EXPLORATION / GRAPH DATABASES</p>
                 <h3>HugeGraph Portal</h3>
-                <p>
-                  A research portal for exploring Apache HugeGraph databases, inspecting properties,
-                  and following directed connections.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -428,8 +418,11 @@
                   class="project-open"
                   type="button"
                   data-project="hugegraph"
+                  aria-label="View details for HugeGraph Portal"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -460,10 +453,6 @@
                 </ul>
                 <p class="project-type">SQL WORKSPACE / DATA VISUALIZATION</p>
                 <h3>Gibble</h3>
-                <p>
-                  A SQL-to-graph workspace that turns PostgreSQL tables and relationships into
-                  interactive graphs, tables, and charts.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -478,8 +467,11 @@
                   class="project-open"
                   type="button"
                   data-project="gibble"
+                  aria-label="View details for Gibble"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -517,10 +509,6 @@
                 </ul>
                 <p class="project-type">WEB DEVELOPMENT / CONTAINERS</p>
                 <h3>[Docker] Ubuntu Imagery</h3>
-                <p>
-                  Building and running an Ubuntu-based Docker image to explore Linux environments,
-                  package management, and container configuration.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -533,8 +521,11 @@
                   class="project-open"
                   type="button"
                   data-project="web"
+                  aria-label="View details for Docker Ubuntu Imagery"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -562,10 +553,6 @@
                 </ul>
                 <p class="project-type">NETWORKING / FINAL-YEAR PROJECT</p>
                 <h3>Hybrid AOMDV-PWRR Protocol</h3>
-                <p>
-                  Combining AOMDV routing with PWRR scheduling to explore quality of service and
-                  load balancing in wireless mesh networks.
-                </p>
                 <ul
                   class="tags"
                   aria-label="Technologies"
@@ -579,8 +566,11 @@
                   class="project-open"
                   type="button"
                   data-project="network"
+                  aria-label="View details for Hybrid AOMDV-PWRR Protocol"
+                  aria-haspopup="dialog"
+                  aria-controls="project-dialog"
                 >
-                  Read project notes <span aria-hidden="true">[+]</span>
+                  View details <span aria-hidden="true">[+]</span>
                 </button>
               </div>
             </article>
@@ -707,10 +697,7 @@
             </p>
             <h2 id="toolkit-title">My growing toolkit<span class="accent">_</span></h2>
           </div>
-          <p class="section-intro">
-            Technologies I use and explore.<br />
-            Always room for something new.
-          </p>
+          <p class="section-intro">Technologies I use and explore.</p>
         </div>
         <div class="gallery-shell">
           <div
@@ -1034,6 +1021,7 @@
     <!-- One dialog is populated with the details of the selected project. -->
     <dialog
       class="project-dialog"
+      id="project-dialog"
       aria-labelledby="dialog-title"
     >
       <div class="dialog-top">
