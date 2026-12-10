@@ -28,7 +28,7 @@
     />
     <meta
       property="og:title"
-      content="Afiq — Code, systems & curiosity"
+      content="eyyitzafiq | Afiq's Portfolio"
     />
     <meta
       property="og:description"
@@ -38,7 +38,7 @@
       name="twitter:card"
       content="summary"
     />
-    <title>Afiq — Code, systems & curiosity</title>
+    <title>eyyitzafiq | Afiq's Portfolio</title>
     <link
       rel="icon"
       href="favicon.svg"
@@ -156,7 +156,7 @@
     <main id="main">
       <!-- Welcome hero with rotating ASCII operating system logos. -->
       <section
-        class="hero container"
+        class="hero"
         id="home"
         aria-labelledby="hero-title"
       >
@@ -234,21 +234,6 @@
           </div>
         </figure>
       </section>
-      <div class="interest-strip">
-        <div class="container">
-          <p>
-            <span
-              class="prompt-dollar"
-              aria-hidden="true"
-              >$</span
-            >
-            cat interests.txt
-          </p>
-          <div class="interest-items">
-            <span>web development</span><span>networking</span><span>linux & infrastructure</span>
-          </div>
-        </div>
-      </div>
       <!-- Projects: original artwork, category filters, and shared dialog controls. -->
       <section
         class="section container"
@@ -682,8 +667,7 @@
               cat about.md
             </p>
             <h2 id="about-title">
-              Learning by doing.<br />
-              And doing it again<span class="accent">_</span>
+              About ME
             </h2>
             <p>
               I’m Afiq, an IT student in netcentric computing. I’m interested in the space where
@@ -744,56 +728,176 @@
             tabindex="0"
           >
             <article class="tool-group">
-              <h3>[programming languages]</h3>
-              <p>Turning ideas into interfaces.</p>
-              <ul>
-                <li>HTML5 <span>Structure</span></li>
-                <li>CSS3 <span>Layout & styling</span></li>
-                <li>JavaScript <span>Interaction</span></li>
-                <li>SQL Query <span>DB query</span></li>
-                <li>Gremlin Query <span>DB query</span></li>
-                <li>Cypher Query <span>DB query</span></li>
-              </ul>
+              <div class="tool-panels">
+                <div class="tool-cover">
+                  <img
+                    class="tool-icon"
+                    src="assets/toolkit/programming.webp"
+                    width="192"
+                    height="192"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3>[programming languages]</h3>
+                  <p>Turning ideas into interfaces.</p>
+                </div>
+                <div class="tool-details" id="tool-details-programming">
+                  <ul class="tool-list">
+                    <li>HTML5 <span>Structure</span></li>
+                    <li>CSS3 <span>Layout & styling</span></li>
+                    <li>JavaScript <span>Interaction</span></li>
+                    <li>SQL Query <span>DB query</span></li>
+                    <li>Gremlin Query <span>DB query</span></li>
+                    <li>Cypher Query <span>DB query</span></li>
+                  </ul>
+                </div>
+              </div>
+              <button
+                class="tool-open"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tool-details-programming"
+                aria-label="View programming languages"
+                hidden
+              >
+                View
+              </button>
             </article>
             <article class="tool-group">
-              <h3>[languages]</h3>
-              <p>Connecting through communication.</p>
-              <ul>
-                <li>Malay <span>Fluent</span></li>
-                <li>English <span>Fluent</span></li>
-                <li>Japanese <span>Rookie</span></li>
-              </ul>
+              <div class="tool-panels">
+                <div class="tool-cover">
+                  <img
+                    class="tool-icon"
+                    src="assets/toolkit/languages.webp"
+                    width="192"
+                    height="192"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3>[languages]</h3>
+                  <p>Connecting through communication.</p>
+                </div>
+                <div class="tool-details" id="tool-details-languages">
+                  <ul class="tool-list">
+                    <li>Malay <span>Fluent</span></li>
+                    <li>English <span>Fluent</span></li>
+                    <li>Japanese <span>Rookie</span></li>
+                  </ul>
+                </div>
+              </div>
+              <button
+                class="tool-open"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tool-details-languages"
+                aria-label="View languages"
+                hidden
+              >
+                View
+              </button>
             </article>
             <article class="tool-group">
-              <h3>[systems]</h3>
-              <p>Exploring what runs underneath.</p>
-              <ul>
-                <li>Docker <span>Containers</span></li>
-                <li>Nginx <span>Web serving</span></li>
-                <li>Git <span>Version control</span></li>
-                <li>ns-3 <span>Network simulation</span></li>
-              </ul>
+              <div class="tool-panels">
+                <div class="tool-cover">
+                  <img
+                    class="tool-icon"
+                    src="assets/toolkit/systems.webp"
+                    width="192"
+                    height="192"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3>[systems]</h3>
+                  <p>Exploring what runs underneath.</p>
+                </div>
+                <div class="tool-details" id="tool-details-systems">
+                  <ul class="tool-list">
+                    <li>Docker <span>Containers</span></li>
+                    <li>Nginx <span>Web serving</span></li>
+                    <li>Git <span>Version control</span></li>
+                    <li>ns-3 <span>Network simulation</span></li>
+                  </ul>
+                </div>
+              </div>
+              <button
+                class="tool-open"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tool-details-systems"
+                aria-label="View systems"
+                hidden
+              >
+                View
+              </button>
             </article>
             <article class="tool-group">
-              <h3>[operating systems]</h3>
-              <p>The environments behind my projects.</p>
-              <ul>
-                <li>Windows 11 <span>Windows OS</span></li>
-                <li>Omarchy <span>Arch-based</span></li>
-                <li>Ubuntu <span>Debian-based</span></li>
-                <li>Kali Linux <span>Debian-based</span></li>
-                <li>PuppyOS <span>Linux OS</span></li>
-              </ul>
+              <div class="tool-panels">
+                <div class="tool-cover">
+                  <img
+                    class="tool-icon"
+                    src="assets/toolkit/operating-systems.webp"
+                    width="192"
+                    height="192"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3>[operating systems]</h3>
+                  <p>The environments behind my projects.</p>
+                </div>
+                <div class="tool-details" id="tool-details-operating-systems">
+                  <ul class="tool-list">
+                    <li>Windows 11 <span>Windows OS</span></li>
+                    <li>Omarchy <span>Arch-based</span></li>
+                    <li>Ubuntu <span>Debian-based</span></li>
+                    <li>Kali Linux <span>Debian-based</span></li>
+                    <li>PuppyOS <span>Linux OS</span></li>
+                  </ul>
+                </div>
+              </div>
+              <button
+                class="tool-open"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tool-details-operating-systems"
+                aria-label="View operating systems"
+                hidden
+              >
+                View
+              </button>
             </article>
             <article class="tool-group">
-              <h3>[frameworks]</h3>
-              <p>Building on a practical foundation.</p>
-              <ul>
-                <li>Flask <span>Python web apps</span></li>
-                <li>Express <span>Server routes & APIs</span></li>
-                <li>React <span>User interfaces</span></li>
-                <li>Jinja <span>Templates</span></li>
-              </ul>
+              <div class="tool-panels">
+                <div class="tool-cover">
+                  <img
+                    class="tool-icon"
+                    src="assets/toolkit/frameworks.webp"
+                    width="192"
+                    height="192"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <h3>[frameworks]</h3>
+                  <p>Building on a practical foundation.</p>
+                </div>
+                <div class="tool-details" id="tool-details-frameworks">
+                  <ul class="tool-list">
+                    <li>Flask <span>Python web apps</span></li>
+                    <li>Express <span>Server routes & APIs</span></li>
+                    <li>React <span>User interfaces</span></li>
+                    <li>Jinja <span>Templates</span></li>
+                  </ul>
+                </div>
+              </div>
+              <button
+                class="tool-open"
+                type="button"
+                aria-expanded="false"
+                aria-controls="tool-details-frameworks"
+                aria-label="View frameworks"
+                hidden
+              >
+                View
+              </button>
             </article>
           </div>
         </div>
@@ -926,17 +1030,16 @@
       aria-labelledby="contact-dialog-title"
       aria-describedby="contact-dialog-intro"
     >
-      <div class="dialog-top">
-        <span class="eyebrow">$ mail --to afiq</span>
+      <div class="contact-dialog-heading">
+        <h2 id="contact-dialog-title">Let’s talk<span class="accent">_</span></h2>
         <button
-          class="contact-close icon-button"
+          class="contact-close icon-button button-dismiss"
           type="button"
           aria-label="Close contact form"
         >
           ×
         </button>
       </div>
-      <h2 id="contact-dialog-title">Let’s talk<span class="accent">_</span></h2>
       <p id="contact-dialog-intro">
         A project, a question, or just a hello. I’d love to hear from you.
       </p>
@@ -1038,7 +1141,7 @@
         ></p>
         <div class="contact-form-actions">
           <button
-            class="contact-cancel"
+            class="contact-cancel button button-dismiss"
             type="button"
           >
             Cancel
@@ -1062,7 +1165,7 @@
       <div class="dialog-top">
         <span class="eyebrow">$ cat project-notes.md</span
         ><button
-          class="dialog-close icon-button"
+          class="dialog-close icon-button button-dismiss"
           type="button"
           aria-label="Close project details"
         >

@@ -8,6 +8,7 @@
   initTheme();
   initProjectGallery();
   initCardGallery(document.getElementById('toolkit-gallery'), '.tool-group');
+  initToolkitCards();
   initProjectDialog(profile);
   initContactDialog();
   initContactLinks(profile);
@@ -151,6 +152,35 @@
     }
     updateNavigation();
     return { cards, updateNavigation };
+  }
+
+  function initToolkitCards() {
+    document.querySelectorAll('#toolkit-gallery .tool-group').forEach((card) => {
+      const button = card.querySelector('.tool-open');
+      const cover = card.querySelector('.tool-cover');
+      const details = card.querySelector('.tool-details');
+      const heading = cover.querySelector('h3');
+      const title = heading.textContent.slice(1, -1);
+      details.prepend(heading.cloneNode(true));
+      details.tabIndex = 0;
+      details.setAttribute('role', 'region');
+      details.setAttribute('aria-label', title);
+
+      function setExpanded(expanded) {
+        card.dataset.details = expanded ? 'open' : 'closed';
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? 'Close details' : 'View';
+        button.setAttribute('aria-label', expanded ? `Close details for ${title}` : `View ${title}`);
+        cover.inert = expanded;
+        details.inert = !expanded;
+      }
+
+      button.addEventListener('click', () => {
+        setExpanded(button.getAttribute('aria-expanded') !== 'true');
+      });
+      setExpanded(false);
+      button.hidden = false;
+    });
   }
 
   function initProjectGallery() {

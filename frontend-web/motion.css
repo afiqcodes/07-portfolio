@@ -68,6 +68,12 @@ html[data-motion='on'] .menu-button span {
 html[data-motion='on'] .project-art > img {
   transition: transform 650ms var(--motion-ease);
 }
+html[data-motion='on'] .tool-group[data-details] .tool-panels {
+  transition: grid-template-rows 340ms var(--motion-ease);
+}
+html[data-motion='on'] .tool-group[data-details] .tool-cover {
+  transition: translate 340ms var(--motion-ease);
+}
 html[data-motion='on'] .nav a {
   transition: color 180ms ease;
 }
@@ -85,7 +91,10 @@ html[data-motion='on'] .contact-box:hover {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html[data-motion='on'] :is(.button, .gallery-scroll-button):not(:disabled):hover {
+  html[data-motion='on']
+    :is(.button, .gallery-scroll-button, .button-dismiss, .menu-button[aria-expanded='true']):not(
+      :disabled
+    ):hover {
     translate: -1px -2px;
     box-shadow: 5px 6px 0 var(--shadow);
   }
@@ -98,7 +107,10 @@ html[data-motion='on'] .contact-box:hover {
   }
 }
 
-html[data-motion='on'] :is(.button, .icon-button, .gallery-scroll-button, .filter):not(:disabled):active {
+html[data-motion='on']
+  :is(.button, .icon-button, .gallery-scroll-button, .filter, .menu-button[aria-expanded='true']):not(
+    :disabled
+  ):active {
   translate: 2px 2px;
   box-shadow: 1px 1px 0 var(--shadow);
 }
