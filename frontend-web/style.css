@@ -1950,9 +1950,6 @@ html[data-theme='light'] .hero {
   .about-caption > span {
     font-size: 0.75rem;
   }
-  .about-copy {
-    grid-row: 1;
-  }
   .contact-section {
     padding-bottom: 40px;
   }
