@@ -369,19 +369,7 @@ html[data-theme='light'] .hero {
   isolation: isolate;
   padding-bottom: 12px;
 }
-.hero-art::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 5% 3px 10%;
-  height: 20px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--shadow) 22%, transparent);
-  filter: blur(5px);
-  pointer-events: none;
-}
-
-/* A CSS-built beige CRT keeps the ASCII screen sharp and interactive at every size. */
+/* The CSS-built CRT shares a fixed screen shape between the ASCII art and the cat. */
 .computer-monitor {
   position: relative;
   isolation: isolate;
@@ -414,10 +402,11 @@ html[data-theme='light'] .hero {
   background: linear-gradient(140deg, #858a77, #b7bca4 42%, #f1eedb);
   box-shadow: 0 1px 0 #fff9;
 }
-.computer-screen.os-logo-next {
+.computer-screen {
   position: relative;
   display: grid;
   place-items: center;
+  width: 100%;
   aspect-ratio: 4 / 3;
   padding: 6px;
   overflow: hidden;
@@ -427,6 +416,10 @@ html[data-theme='light'] .hero {
   box-shadow:
     inset 0 0 16px #303a4240,
     0 1px 1px #fffa;
+  touch-action: pan-y pinch-zoom;
+}
+.computer-screen:disabled {
+  cursor: default;
 }
 .computer-screen::after {
   content: '';
@@ -438,9 +431,74 @@ html[data-theme='light'] .hero {
     repeating-linear-gradient(0deg, transparent 0 2px, #0001 2px 3px);
   pointer-events: none;
 }
-.computer-screen.os-logo-next:focus-visible {
+.computer-screen:focus-visible {
   outline: 3px solid #bf293b;
   outline-offset: 3px;
+}
+.computer-screen.cat-screen {
+  --cat-signal: #d0efad;
+  background: radial-gradient(ellipse at 50% 44%, #2c4838, #152720 78%, #0e1b16);
+  color: var(--cat-signal);
+  font: 400 0.6875rem / 1 var(--mono);
+}
+.cat-status {
+  position: absolute;
+  inset: 8px auto auto 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cat-status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  box-shadow: 0 0 5px currentColor;
+}
+.cat-screen[data-state='typing'] {
+  --cat-signal: #f2ebaa;
+}
+.cat-screen[data-state='sleeping'] {
+  --cat-signal: #dccdf5;
+}
+.cat-art {
+  position: absolute;
+  inset: 24px 8px 30px;
+  width: calc(100% - 16px);
+  height: calc(100% - 54px);
+  object-fit: contain;
+}
+.cat-key {
+  position: absolute;
+  inset-block-end: 7px;
+  padding: 4px 7px;
+  border: 1px solid #91ad85;
+  border-radius: 3px;
+  background: #20372b;
+  box-shadow: 0 2px #0d1b15;
+}
+.cat-screen[data-state='typing'] .cat-key {
+  border-color: var(--cat-signal);
+  box-shadow: none;
+  transform: translateY(2px);
+}
+.cat-key-tap {
+  display: none;
+}
+@media (hover: none), (pointer: coarse) {
+  .cat-key-type {
+    display: none;
+  }
+  .cat-key-tap {
+    display: inline;
+  }
+}
+.button.computer-mode {
+  display: flex;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 5px 12px;
+  font-size: 0.75rem;
 }
 .hero-art .os-logo {
   display: block;
@@ -537,7 +595,10 @@ html[data-theme='light'] .hero {
   border-bottom: 7px solid #a2aa92;
   border-radius: 5px;
   background: linear-gradient(145deg, #ebe9d4, #c6ccb5);
-  box-shadow: inset 2px 2px 0 #fffbe5, 3px 3px 0 #858f78;
+  box-shadow:
+    inset 2px 2px 0 #fffbe5,
+    3px 3px 0 #858f78,
+    4px 8px 12px color-mix(in srgb, var(--shadow) 20%, transparent);
   transform: perspective(500px) rotateX(25deg) skewX(-7deg);
 }
 .keyboard-row {
@@ -1792,9 +1853,6 @@ html[data-theme='light'] .hero {
     --os-logo-font-size: 5px;
     grid-row: 1;
     max-width: 232px;
-  }
-  .hero-art::after {
-    height: 12px;
   }
   .computer-monitor {
     border-radius: 11px;

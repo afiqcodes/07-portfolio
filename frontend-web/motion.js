@@ -87,7 +87,9 @@
 
     function schedule() {
       clearTimeout(timer);
-      if (motionEnabled() && !hovered && !keyboardFocus && visible && !document.hidden) {
+      if (
+        !logoButton.hidden && motionEnabled() && !hovered && !keyboardFocus && visible && !document.hidden
+      ) {
         timer = setTimeout(next, interval);
       }
     }
@@ -141,6 +143,14 @@
     );
     logoButton.addEventListener('blur', () => {
       keyboardFocus = false;
+      schedule();
+    });
+    hero.addEventListener('portfolio:crtmodechange', () => {
+      if (logoButton.hidden) {
+        hovered = false;
+        keyboardFocus = false;
+        transition?.cancel();
+      }
       schedule();
     });
     document.addEventListener('visibilitychange', schedule);

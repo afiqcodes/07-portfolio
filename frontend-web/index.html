@@ -74,6 +74,10 @@
       src="motion.js"
       defer
     ></script>
+    <script
+      src="crt-cat.js"
+      defer
+    ></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -154,7 +158,7 @@
       </div>
     </header>
     <main id="main">
-      <!-- Welcome hero with rotating ASCII operating system logos. -->
+      <!-- The CRT displays rotating ASCII logos and an interactive cat. -->
       <section
         class="hero"
         id="home"
@@ -181,12 +185,13 @@
         </div>
         <figure
           class="hero-art"
-          aria-label="Retro desktop computer with operating system ASCII logos"
+          aria-label="Interactive retro desktop computer"
         >
           <div class="computer-monitor">
             <div class="computer-bezel">
               <button
                 class="os-logo-next computer-screen"
+                id="crt-logos"
                 type="button"
                 aria-label="Omarchy ASCII logo"
                 disabled
@@ -217,6 +222,21 @@
 @@%+++++++++++++++#@@- .+++++++++++++%@@
 @@@@@@@@@@@@@@@@@@@@@- .%@@@@@@@@@@@@@@@</pre>
               </button>
+              <button
+                class="computer-screen cat-screen"
+                id="crt-cat"
+                type="button"
+                aria-description="Type with the cat using a letter, number, or punctuation key, or activate this button."
+                aria-describedby="crt-cat-status"
+                hidden
+              >
+                <span class="cat-status" id="crt-cat-status" aria-hidden="true">Ready</span>
+                <canvas class="cat-art" width="720" height="408" aria-hidden="true"></canvas>
+                <span class="cat-key">
+                  <span class="cat-key-type">Move the mouse or type</span>
+                  <span class="cat-key-tap">Tap to type</span>
+                </span>
+              </button>
             </div>
             <div class="computer-controls" aria-hidden="true">
               <span class="computer-vents"></span>
@@ -232,6 +252,15 @@
             <span class="keyboard-row"></span>
             <span class="keyboard-spacebar"></span>
           </div>
+          <button
+            class="button computer-mode"
+            type="button"
+            aria-controls="crt-cat"
+            aria-expanded="false"
+            hidden
+          >
+            Meet the cat
+          </button>
         </figure>
       </section>
       <!-- Projects: original artwork, category filters, and shared dialog controls. -->

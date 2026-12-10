@@ -3,23 +3,6 @@
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* A shared logo frame prevents layout shifts as operating systems rotate. */
-.os-logo-next {
-  display: block;
-  width: 100%;
-  padding: 16px 0;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-  touch-action: pan-y pinch-zoom;
-}
-.os-logo-next:disabled {
-  cursor: default;
-}
-.os-logo-next:focus-visible {
-  outline: 1px dashed var(--accent);
-  outline-offset: 8px;
-}
 .motion-toggle {
   min-height: 44px;
   padding: 6px 4px;
